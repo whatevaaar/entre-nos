@@ -2,7 +2,7 @@ import type { Carta, DeckMeta } from "./types";
 
 // 👉 Cambia esto por tu dominio real cuando despliegues (sale en cada imagen
 //    compartida; es tu anuncio gratis). Déjalo vacío para no mostrar liga.
-export const DOMINIO = "entrenos.app";
+export const DOMINIO = "entre-nos-pearl.vercel.app";
 
 /**
  * Dibuja la carta actual en un canvas y la comparte como PNG (Web Share API en
