@@ -1,0 +1,27 @@
+{
+  "name": "Entre Nos — cartas para conocerse mejor",
+  "short_name": "Entre Nos",
+  "description": "Un mazo de preguntas para que amigos y parejas se conozcan de verdad. Se juega en persona, con un solo teléfono.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F0D0F",
+  "theme_color": "#0F0D0F",
+  "lang": "es-MX",
+  "categories": ["games", "social", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icono.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icono-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

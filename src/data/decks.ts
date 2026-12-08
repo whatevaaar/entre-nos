@@ -1,0 +1,114 @@
+import type { DeckMeta } from "@/lib/types";
+
+/**
+ * Metadata e identidad visual de cada deck.
+ * El contenido (las cartas) vive en /content/<id>.json.
+ */
+// Paleta retro mid-century: papeles de color saturado-suave + formas bold.
+export const DECKS: DeckMeta[] = [
+  {
+    id: "amigos",
+    nombre: "Entre Amigos",
+    tagline: "Para la banda de siempre",
+    descripcion:
+      "Risas, nostalgia y esas historias que solo salen cuando hay confianza. De lo ligero a lo que de verdad importa.",
+    monograma: "A",
+    motivo: "brindis",
+    colors: {
+      ui: "#E39A17", // ámbar
+      uiInk: "#2A1500",
+      papel: "#F3D46A", // amarillo mantequilla
+      tinta: "#6E2410",
+      motivo: "#D2362A", // rojo sol
+    },
+  },
+  {
+    id: "pareja",
+    nombre: "Nosotros",
+    tagline: "Para los que ya se eligieron",
+    descripcion:
+      "Redescubran lo que creían saber del otro. Memoria, deseo y futuro para parejas que quieren seguir conociéndose.",
+    monograma: "N",
+    motivo: "corazon",
+    colors: {
+      ui: "#D94A73", // rosa fuerte
+      uiInk: "#FFF0F4",
+      papel: "#F0A3BC", // rosa
+      tinta: "#6E1733",
+      motivo: "#7E203F", // vino
+    },
+  },
+  {
+    id: "citas",
+    nombre: "Primera Cita",
+    tagline: "Antes de que llegue la cuenta",
+    descripcion:
+      "Curiosidad sin interrogatorio. Preguntas para saltarte el small talk y descubrir a quién tienes enfrente.",
+    monograma: "P",
+    motivo: "chispa",
+    colors: {
+      ui: "#E8502F", // coral quemado
+      uiInk: "#FFE9E0",
+      papel: "#F15C43", // coral
+      tinta: "#4A1205",
+      motivo: "#E7C4DE", // lila
+    },
+  },
+  {
+    id: "familia",
+    nombre: "En Familia",
+    tagline: "Para la sobremesa de siempre",
+    descripcion:
+      "La mesa, las anécdotas que se repiten y lo que nunca nos atrevemos a decir en ella. Para papás, hijos, hermanos y abuelos.",
+    monograma: "F",
+    motivo: "casa",
+    colors: {
+      ui: "#7E9A33", // verde olivo
+      uiInk: "#F2F5DD",
+      papel: "#C3CC63", // chartreuse
+      tinta: "#2A3F1E",
+      motivo: "#2E5233", // verde bosque
+    },
+  },
+  {
+    id: "profundo",
+    nombre: "Honesto",
+    tagline: "Para hablar en serio",
+    descripcion:
+      "Vulnerabilidad de verdad. Las preguntas que normalmente evitamos, con quien de verdad quieres acercarte.",
+    monograma: "H",
+    motivo: "luna",
+    colors: {
+      ui: "#4F5FA8", // azul índigo
+      uiInk: "#EEF1FF",
+      papel: "#C6D3F2", // periwinkle
+      tinta: "#26305E",
+      motivo: "#38478C", // azul marino
+    },
+  },
+  {
+    id: "picante",
+    nombre: "Sin Filtro",
+    tagline: "Súbele a la temperatura",
+    descripcion:
+      "Atrevido, incómodo y divertido. Deseo, secretos y retos. Trae un par de cartas explícitas para quien se anime.",
+    monograma: "S",
+    adulto: true,
+    motivo: "llama",
+    colors: {
+      ui: "#E24AA0", // magenta
+      uiInk: "#FFE6F5",
+      papel: "#ED6AA6", // rosa caliente
+      tinta: "#4A0E35",
+      motivo: "#A01267", // magenta profundo
+    },
+  },
+];
+
+export const DECK_MAP: Record<string, DeckMeta> = Object.fromEntries(
+  DECKS.map((d) => [d.id, d]),
+);
+
+export function getDeck(id: string): DeckMeta | undefined {
+  return DECK_MAP[id];
+}
