@@ -21,19 +21,24 @@ export default function Frente({
 }) {
   const { papel, tinta, motivo } = deck.colors;
   const etiquetaTipo = ETIQUETA_TIPO[carta.tipo];
-  // La pregunta se achica cuando es larga para que siempre quepa sin cortarse.
+  // La pregunta se achica cuando es larga. Escala contra el ANCHO DE LA CARTA
+  // (container query), no contra el viewport, para que nunca se corte.
   const largo = carta.texto.length;
   const tamano =
     largo > 170
-      ? "clamp(1.25rem, 5.4vw, 1.6rem)"
+      ? "clamp(1.05rem, 5.6cqw, 1.45rem)"
       : largo > 110
-        ? "clamp(1.5rem, 6.4vw, 2rem)"
-        : "clamp(1.9rem, 8vw, 2.5rem)";
+        ? "clamp(1.25rem, 7cqw, 1.75rem)"
+        : "clamp(1.5rem, 9cqw, 2.1rem)";
 
   return (
     <div
       className="relative flex h-full w-full flex-col overflow-hidden rounded-carta px-7 py-6"
-      style={{ backgroundColor: papel, color: tinta }}
+      style={{
+        backgroundColor: papel,
+        color: tinta,
+        containerType: "inline-size",
+      }}
     >
       {/* motivo discreto, asomado en la esquina inferior */}
       <Motivo
@@ -67,10 +72,11 @@ export default function Frente({
           </span>
         )}
         <p
-          className="font-display font-extrabold"
+          lang="es"
+          className="font-display font-extrabold hyphens-auto"
           style={{
             fontSize: tamano,
-            lineHeight: 1.12,
+            lineHeight: 1.14,
             letterSpacing: "-0.01em",
             textWrap: "balance",
             overflowWrap: "break-word",

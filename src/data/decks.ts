@@ -31,7 +31,7 @@ export const DECKS: DeckMeta[] = [
     monograma: "N",
     motivo: "corazon",
     colors: {
-      ui: "#D94A73", // rosa fuerte
+      ui: "#B51E52", // vino-rosa (AA con uiInk)
       uiInk: "#FFF0F4",
       papel: "#F0A3BC", // rosa
       tinta: "#6E1733",
@@ -47,7 +47,7 @@ export const DECKS: DeckMeta[] = [
     monograma: "P",
     motivo: "chispa",
     colors: {
-      ui: "#E8502F", // coral quemado
+      ui: "#C13516", // coral quemado oscuro (AA con uiInk)
       uiInk: "#FFE9E0",
       papel: "#F15C43", // coral
       tinta: "#4A1205",
@@ -63,7 +63,7 @@ export const DECKS: DeckMeta[] = [
     monograma: "F",
     motivo: "casa",
     colors: {
-      ui: "#7E9A33", // verde olivo
+      ui: "#5A7222", // verde olivo oscuro (AA con uiInk)
       uiInk: "#F2F5DD",
       papel: "#C3CC63", // chartreuse
       tinta: "#2A3F1E",
@@ -96,7 +96,7 @@ export const DECKS: DeckMeta[] = [
     adulto: true,
     motivo: "llama",
     colors: {
-      ui: "#E24AA0", // magenta
+      ui: "#C01E7E", // magenta oscuro (AA con uiInk)
       uiInk: "#FFE6F5",
       papel: "#ED6AA6", // rosa caliente
       tinta: "#4A0E35",

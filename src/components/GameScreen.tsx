@@ -91,7 +91,7 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
     setVolteada(false);
   }
 
-  function onDragEnd(_: unknown, info: PanInfo) {
+  function onPanEnd(_: unknown, info: PanInfo) {
     if (info.offset.x < -90 || info.velocity.x < -500) {
       setSalida(-1);
       setVolteada(false);
@@ -161,16 +161,9 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
                 <motion.div
                   key={carta.id}
                   className="w-full"
-                  drag={reduce ? false : "x"}
-                  dragSnapToOrigin
-                  dragElastic={0.18}
-                  dragMomentum={false}
-                  dragConstraints={{ left: 0, right: 0 }}
-                  onDragEnd={onDragEnd}
-                  initial={
-                    reduce ? false : { opacity: 0, scale: 0.92, x: -salida * 60 }
-                  }
-                  animate={{ opacity: 1, scale: 1, x: 0 }}
+                  onPanEnd={reduce ? undefined : onPanEnd}
+                  initial={reduce ? false : { opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
                   exit={
                     reduce
                       ? { opacity: 0 }

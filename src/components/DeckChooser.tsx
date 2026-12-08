@@ -63,10 +63,7 @@ export default function DeckChooser() {
                   <h2 className="font-display text-2xl font-extrabold leading-tight text-tinta">
                     {deck.nombre}
                   </h2>
-                  <p
-                    className="mt-0.5 font-display text-[0.72rem] font-bold uppercase tracking-wider"
-                    style={{ color: deck.colors.ui }}
-                  >
+                  <p className="mt-0.5 font-display text-[0.72rem] font-bold uppercase tracking-wider text-tinta/70">
                     {deck.tagline}
                   </p>
                   <p className="mt-2 line-clamp-3 font-sans text-[0.82rem] leading-relaxed text-tinta/65">
