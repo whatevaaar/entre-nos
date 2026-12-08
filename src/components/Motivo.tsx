@@ -34,14 +34,16 @@ export default function Motivo({
 // Brindis: un tarro de chela espumoso (amistad / la banda / buenos momentos).
 const Brindis = (
   <g>
-    {/* espuma */}
-    <circle cx="33" cy="30" r="9" />
-    <circle cx="48" cy="25" r="11" />
-    <circle cx="62" cy="30" r="9" />
-    {/* cuerpo del tarro */}
-    <path d="M29 33 L67 33 L63 80 C63 84 60 86 56 86 L40 86 C36 86 33 84 33 80 Z" />
-    {/* asa */}
-    <path d="M67 41 C83 41 83 68 67 68 L67 61 C75 61 75 48 67 48 Z" />
+    {/* asa gruesa en C (detrás del cuerpo) */}
+    <path d="M62 46 C84 46 84 74 62 74 L62 65 C72 65 72 55 62 55 Z" />
+    {/* cuerpo del tarro (cónico, base redondeada) */}
+    <path d="M30 34 H62 L59 82 Q59 87 54 87 H38 Q33 87 33 82 Z" />
+    {/* espuma (cap que se une con el borde) */}
+    <circle cx="35" cy="31" r="8.5" />
+    <circle cx="46" cy="25" r="10.5" />
+    <circle cx="57" cy="31" r="8.5" />
+    <circle cx="51" cy="30" r="8" />
+    <circle cx="40" cy="30" r="8" />
   </g>
 );
 
@@ -68,17 +70,17 @@ const Casa = (
   />
 );
 
-// Luna: noche, hablar en serio (creciente + estrellita).
+// Luna: noche, hablar en serio (creciente limpio + estrellita).
 const Luna = (
   <g>
-    <path transform="translate(4 2)" d="M55 15 A45 45 0 1 0 55 85 A36 36 0 1 1 55 15 Z" />
-    <circle cx="78" cy="26" r="4.5" />
+    <path d="M58 12 A39 39 0 1 0 58 88 A31 31 0 1 1 58 12 Z" />
+    <circle cx="80" cy="30" r="5" />
   </g>
 );
 
 // Llama: íntimo / subido de tono.
 const Llama = (
-  <path d="M50 6 C64 28 74 40 70 58 C66 80 58 94 50 94 C40 94 30 84 30 64 C30 50 42 46 44 32 C50 40 56 40 54 30 C52 22 50 14 50 6 Z" />
+  <path d="M52 6 C60 26 72 38 72 58 C72 78 62 93 50 93 C38 93 28 79 28 61 C28 50 37 47 42 37 C44 45 50 44 49 35 C48 24 50 14 52 6 Z" />
 );
 
 const FORMAS: Record<MotivoTipo, React.ReactNode> = {
