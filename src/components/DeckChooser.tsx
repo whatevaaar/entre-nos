@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { DECKS } from "@/data/decks";
@@ -83,6 +84,15 @@ export default function DeckChooser() {
 
         <p className="mt-10 text-center font-sans text-xs text-tinta/35">
           Sin cuentas. Sin internet. Lo que se dice aquí, se queda aquí.
+        </p>
+
+        <p className="mt-4 text-center">
+          <Link
+            href="/mazos"
+            className="font-sans text-sm text-tinta/55 underline-offset-4 hover:text-tinta hover:underline"
+          >
+            Conoce qué preguntas trae cada mazo →
+          </Link>
         </p>
 
         {/* Propina */}

@@ -3,6 +3,7 @@ import { Archivo, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
+import { SITE_URL } from "@/lib/seo";
 
 // Grotesca de alto contraste y peso fuerte: el carácter joven y punchy del mazo.
 const archivo = Archivo({
@@ -19,11 +20,25 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Entre Nos — cartas para conocerse mejor",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Entre Nos — preguntas para conocerse de verdad",
+    template: "%s | Entre Nos",
+  },
   description:
-    "Un mazo de preguntas para que amigos y parejas se conozcan de verdad. Se juega en persona, con un solo teléfono.",
+    "Mazos de preguntas para que amigos, parejas y familia se conozcan de verdad. Gratis, sin registro y para jugar en persona con un solo teléfono.",
   applicationName: "Entre Nos",
+  keywords: [
+    "preguntas para conocer a alguien",
+    "preguntas para parejas",
+    "preguntas para una primera cita",
+    "preguntas profundas",
+    "preguntas para romper el hielo",
+    "dinámicas para la familia",
+    "juego de preguntas",
+  ],
   manifest: "/manifest.webmanifest",
+  alternates: { canonical: "/" },
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
@@ -32,6 +47,21 @@ export const metadata: Metadata = {
   icons: {
     icon: "/icono.svg",
     apple: "/icono.svg",
+  },
+  openGraph: {
+    type: "website",
+    locale: "es_MX",
+    siteName: "Entre Nos",
+    title: "Entre Nos — preguntas para conocerse de verdad",
+    description:
+      "Mazos de preguntas para que amigos, parejas y familia se conozcan de verdad. Gratis y para jugar en persona.",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Entre Nos — preguntas para conocerse de verdad",
+    description:
+      "Mazos de preguntas para conocerse de verdad. Gratis y para jugar en persona.",
   },
 };
 
