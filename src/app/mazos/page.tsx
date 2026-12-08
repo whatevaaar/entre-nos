@@ -3,6 +3,7 @@ import Link from "next/link";
 import { DECKS } from "@/data/decks";
 import { contarCartas } from "@/lib/content";
 import { SEO_MAZO } from "@/lib/seo";
+import { LISTAS } from "@/lib/listas";
 import Reverso from "@/components/Reverso";
 
 export const metadata: Metadata = {
@@ -70,6 +71,26 @@ export default function MazosPage() {
             );
           })}
         </ul>
+
+        {/* Guías (listas evergreen) */}
+        <section className="mt-12">
+          <h2 className="font-display text-xl font-extrabold text-tinta">
+            Guías de preguntas
+          </h2>
+          <ul className="mt-4 flex flex-col gap-2">
+            {Object.values(LISTAS).map((lista) => (
+              <li key={lista.slug}>
+                <Link
+                  href={`/preguntas/${lista.slug}`}
+                  className="flex items-center justify-between rounded-2xl border border-black/5 bg-white/40 px-5 py-3.5 font-display font-semibold text-tinta"
+                >
+                  <span className="capitalize">{lista.h1}</span>
+                  <span className="text-tinta/40">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <div className="mt-10 text-center">
           <Link
