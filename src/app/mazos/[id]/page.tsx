@@ -71,7 +71,10 @@ export default function MazoLanding({ params }: { params: { id: string } }) {
           <Link
             href={`/deck/${deck.id}`}
             className="mt-7 inline-flex items-center justify-center rounded-full px-9 py-3.5 font-display text-lg font-extrabold"
-            style={{ backgroundColor: deck.colors.ui, color: deck.colors.uiInk }}
+            style={{
+              backgroundColor: deck.colors.ui,
+              color: deck.colors.uiInk,
+            }}
           >
             Jugar {deck.nombre}
           </Link>
@@ -144,11 +147,17 @@ export default function MazoLanding({ params }: { params: { id: string } }) {
           <Link
             href={`/deck/${deck.id}`}
             className="inline-flex items-center justify-center rounded-full px-9 py-3.5 font-display text-lg font-extrabold"
-            style={{ backgroundColor: deck.colors.ui, color: deck.colors.uiInk }}
+            style={{
+              backgroundColor: deck.colors.ui,
+              color: deck.colors.uiInk,
+            }}
           >
             Empezar a jugar
           </Link>
-          <Link href="/mazos" className="font-sans text-sm text-tinta/55 hover:text-tinta">
+          <Link
+            href="/mazos"
+            className="font-sans text-sm text-tinta/55 hover:text-tinta"
+          >
             Ver los otros mazos
           </Link>
         </div>

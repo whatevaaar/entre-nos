@@ -35,9 +35,10 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
   // Construye el mazo una vez hidratado el estado persistido.
   useEffect(() => {
     if (!vHidratado) return;
-    const base = deck.adulto && !incluirExplicitas
-      ? todas.filter((c) => !c.explicito)
-      : todas;
+    const base =
+      deck.adulto && !incluirExplicitas
+        ? todas.filter((c) => !c.explicito)
+        : todas;
     setMazo(construirMazo(base, new Set(vistas)));
     setIndice(0);
     setVolteada(false);
@@ -79,13 +80,15 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
     if (!carta) return;
     vibrar(8);
     const r = await compartirCarta(carta, deck);
-    if (r !== "error") track("carta_compartida", { deck: deck.id, resultado: r });
+    if (r !== "error")
+      track("carta_compartida", { deck: deck.id, resultado: r });
   }
 
   function reiniciar() {
-    const base = deck.adulto && !incluirExplicitas
-      ? todas.filter((c) => !c.explicito)
-      : todas;
+    const base =
+      deck.adulto && !incluirExplicitas
+        ? todas.filter((c) => !c.explicito)
+        : todas;
     setMazo(construirMazo(base, new Set(vistas)));
     setIndice(0);
     setVolteada(false);
@@ -167,7 +170,12 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
                   exit={
                     reduce
                       ? { opacity: 0 }
-                      : { opacity: 0, scale: 0.9, x: salida * 320, rotate: salida * 8 }
+                      : {
+                          opacity: 0,
+                          scale: 0.9,
+                          x: salida * 320,
+                          rotate: salida * 8,
+                        }
                   }
                   transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 >
@@ -182,9 +190,7 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
             </div>
           )}
 
-          {termino && (
-            <FinDeMazo deck={deck} onReiniciar={reiniciar} />
-          )}
+          {termino && <FinDeMazo deck={deck} onReiniciar={reiniciar} />}
 
           {/* Banner de cambio de nivel */}
           <AnimatePresence>

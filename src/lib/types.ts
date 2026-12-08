@@ -13,12 +13,7 @@ export interface Carta {
 
 /** Formas decorativas retro, una por deck (estilo mid-century). */
 export type Motivo =
-  | "brindis"
-  | "corazon"
-  | "chispa"
-  | "casa"
-  | "luna"
-  | "llama";
+  "brindis" | "corazon" | "chispa" | "casa" | "luna" | "llama";
 
 export interface DeckColors {
   /** Color de marca del deck (botones, barra de progreso, acentos de UI). */

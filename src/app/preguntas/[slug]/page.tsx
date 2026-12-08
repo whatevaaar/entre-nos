@@ -21,7 +21,11 @@ export function generateMetadata({
     title: `${lista.tituloBase} (${n}) | Entre Nos`,
     description: lista.description,
     alternates: { canonical: `/preguntas/${lista.slug}` },
-    openGraph: { title, description: lista.description, url: `/preguntas/${lista.slug}` },
+    openGraph: {
+      title,
+      description: lista.description,
+      url: `/preguntas/${lista.slug}`,
+    },
   };
 }
 
@@ -74,7 +78,8 @@ export default function ListaPage({ params }: { params: { slug: string } }) {
             Juega el mazo completo
           </h2>
           <p className="mt-1 font-sans text-sm text-tinta/55">
-            Estas son solo una muestra. Baraja el mazo entero y juega en persona:
+            Estas son solo una muestra. Baraja el mazo entero y juega en
+            persona:
           </p>
           <ul className="mt-5 flex flex-col gap-3">
             {mazos.map((deck) => (
@@ -110,7 +115,10 @@ export default function ListaPage({ params }: { params: { slug: string } }) {
           >
             Jugar ahora
           </Link>
-          <Link href="/mazos" className="font-sans text-sm text-tinta/55 hover:text-tinta">
+          <Link
+            href="/mazos"
+            className="font-sans text-sm text-tinta/55 hover:text-tinta"
+          >
             Ver todos los mazos
           </Link>
         </div>

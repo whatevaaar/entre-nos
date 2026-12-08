@@ -15,15 +15,15 @@ La app debe sentirse como un objeto físico bonito —un mazo de cartas de verda
 
 ## Los 5 decks (confirmados)
 
-| id | Nombre | Identidad | Para quién | Intensidad |
-|----|--------|-----------|------------|------------|
-| `amigos` | **Entre Amigos** | ámbar cálido | amistades, reuniones | ligero → profundo (sin picante) |
-| `pareja` | **Nosotros** | granate | parejas establecidas | medio → muy profundo |
-| `citas` | **Primera Cita** | coral/rosa | apenas se conocen | ligero → medio (curioso, no invasivo) |
-| `profundo` | **Honesto** | índigo noche | quien busca vulnerabilidad real | medio → muy profundo |
-| `picante` | **Sin Filtro** | magenta eléctrico | grupo atrevido, 18+ | medio → fuerte (dos sub-niveles) |
+| id         | Nombre           | Identidad         | Para quién                      | Intensidad                            |
+| ---------- | ---------------- | ----------------- | ------------------------------- | ------------------------------------- |
+| `amigos`   | **Entre Amigos** | ámbar cálido      | amistades, reuniones            | ligero → profundo (sin picante)       |
+| `pareja`   | **Nosotros**     | granate           | parejas establecidas            | medio → muy profundo                  |
+| `citas`    | **Primera Cita** | coral/rosa        | apenas se conocen               | ligero → medio (curioso, no invasivo) |
+| `profundo` | **Honesto**      | índigo noche      | quien busca vulnerabilidad real | medio → muy profundo                  |
+| `picante`  | **Sin Filtro**   | magenta eléctrico | grupo atrevido, 18+             | medio → fuerte (dos sub-niveles)      |
 
-**Sin Filtro** tiene dos sub-niveles: la mayoría *atrevido-con-clase* (sugerente, íntimo, no explícito) y unas cuantas cartas *explícitas 18+* marcadas aparte.
+**Sin Filtro** tiene dos sub-niveles: la mayoría _atrevido-con-clase_ (sugerente, íntimo, no explícito) y unas cuantas cartas _explícitas 18+_ marcadas aparte.
 
 ## Principios de contenido (de la investigación)
 

@@ -23,7 +23,9 @@ export default function CervezaButton({
   if (placeholder) {
     if (process.env.NODE_ENV !== "production") {
       return (
-        <span className={`inline-flex items-center gap-2 rounded-full border border-dashed border-black/20 px-4 py-2.5 font-display text-sm font-bold text-tinta/70 ${className}`}>
+        <span
+          className={`inline-flex items-center gap-2 rounded-full border border-dashed border-black/20 px-4 py-2.5 font-display text-sm font-bold text-tinta/70 ${className}`}
+        >
           🍺 Cómprame una cerveza
           <span className="font-sans text-[0.6rem] font-normal text-tinta/40">
             (pon tu liga)

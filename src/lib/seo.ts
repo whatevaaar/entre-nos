@@ -45,7 +45,8 @@ export const SEO_MAZO: Record<string, SeoMazo> = {
   },
   citas: {
     h1: "Preguntas para una primera cita",
-    title: "Preguntas para una primera cita que no se sienten interrogatorio | Entre Nos",
+    title:
+      "Preguntas para una primera cita que no se sienten interrogatorio | Entre Nos",
     description:
       "Preguntas para una primera cita para saltarte el small talk sin que parezca interrogatorio. Curiosas, coquetas y gratis. Perfectas para romper el hielo.",
     intro:
@@ -75,7 +76,8 @@ export const SEO_MAZO: Record<string, SeoMazo> = {
   },
   picante: {
     h1: "Preguntas picantes para parejas (+18)",
-    title: "Preguntas picantes para parejas y grupos atrevidos (+18) | Entre Nos",
+    title:
+      "Preguntas picantes para parejas y grupos atrevidos (+18) | Entre Nos",
     description:
       "Preguntas picantes para parejas y grupos atrevidos: deseo, secretos y retos con actitud. Contenido +18 opcional. Gratis y para jugar en persona.",
     intro:
@@ -91,7 +93,9 @@ export function muestraPorNivel(cartas: Carta[], porNivel = 6): Carta[] {
   const out: Carta[] = [];
   for (const nivel of niveles) {
     out.push(
-      ...cartas.filter((c) => c.nivel === nivel && !c.explicito).slice(0, porNivel),
+      ...cartas
+        .filter((c) => c.nivel === nivel && !c.explicito)
+        .slice(0, porNivel),
     );
   }
   return out;

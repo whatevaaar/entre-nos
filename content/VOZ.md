@@ -14,14 +14,14 @@ que un bot te está dando instrucciones de cómo responder, está mal escrita.
 ## Prohibido (los tics que delatan al LLM)
 
 1. **El apéndice-instrucción.** El patrón `[Pregunta]. [Orden de cómo responder]`.
-   - ❌ "¿Cuál fue la última vez que lloraste de risa? *Cuéntanos quién estaba
-     contigo y qué fue tan absurdo.*"
+   - ❌ "¿Cuál fue la última vez que lloraste de risa? _Cuéntanos quién estaba
+     contigo y qué fue tan absurdo._"
    - ✅ "¿Quién te saca las peores carcajadas, de esas feas y ruidosas?"
    - Excepción: las cartas `tipo: reto / todos / eliges` SÍ dan instrucción,
-     porque la mecánica *es* la instrucción. Pero dicha con voz, no con manual.
+     porque la mecánica _es_ la instrucción. Pero dicha con voz, no con manual.
 
-2. **Muletillas de énfasis.** *de verdad, exactamente, de golpe, completamente,
-   del todo, por completo.* Se sienten puestas para sonar profundo. Fuera.
+2. **Muletillas de énfasis.** _de verdad, exactamente, de golpe, completamente,
+   del todo, por completo._ Se sienten puestas para sonar profundo. Fuera.
    (Si acaso, "de a de veras" una vez — es sabor, no muletilla.)
 
 3. **Arranques mecánicos.** "Cuéntanos…", "Describe…", "Háblanos de…".
@@ -36,8 +36,8 @@ que un bot te está dando instrucciones de cómo responder, está mal escrita.
 
 ## Obligatorio
 
-- **Español de México natural**, no caricatura. Sabor dosificado: *neta, chance,
-  de esos, te cae, órale, babosada, problemón, guarida, chisme.* Uno por carta,
+- **Español de México natural**, no caricatura. Sabor dosificado: _neta, chance,
+  de esos, te cae, órale, babosada, problemón, guarida, chisme._ Uno por carta,
   no un sketch.
 - **Anclaje concreto**: un momento, una escena, una persona. Nada abstracto.
 - **No se responde en una palabra.** Si se puede, reescribe.
@@ -46,13 +46,13 @@ que un bot te está dando instrucciones de cómo responder, está mal escrita.
 
 ## Cómo flexiona por mazo (misma persona, distinto momento)
 
-| Mazo | La complicidad se vuelve… |
-|------|---------------------------|
-| **Entre Amigos** | cálida y juguetona, risa fácil |
-| **Primera Cita** | curiosa y coqueta, sin invadir |
-| **Sin Filtro** | atrevida, con doble sentido y descaro |
-| **Nosotros** | íntima, de pareja que ya se tiene confianza |
-| **Honesto** | **desarmada**: baja la guardia, sin broma forzada |
+| Mazo             | La complicidad se vuelve…                         |
+| ---------------- | ------------------------------------------------- |
+| **Entre Amigos** | cálida y juguetona, risa fácil                    |
+| **Primera Cita** | curiosa y coqueta, sin invadir                    |
+| **Sin Filtro**   | atrevida, con doble sentido y descaro             |
+| **Nosotros**     | íntima, de pareja que ya se tiene confianza       |
+| **Honesto**      | **desarmada**: baja la guardia, sin broma forzada |
 
-En *Honesto* y en el nivel profundo de todos, la misma persona deja el chiste y
+En _Honesto_ y en el nivel profundo de todos, la misma persona deja el chiste y
 se pone de frente. Sigue siendo ella — solo que ahora en serio.

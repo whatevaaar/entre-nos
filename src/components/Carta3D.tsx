@@ -28,7 +28,9 @@ export default function Carta3D({
       onClick={onVoltear}
       aria-pressed={volteada}
       aria-label={
-        volteada ? "Carta revelada. Toca para ocultar." : "Toca para revelar la carta"
+        volteada
+          ? "Carta revelada. Toca para ocultar."
+          : "Toca para revelar la carta"
       }
       className="perspective block aspect-[2.5/3.5] w-full max-w-[22rem] cursor-pointer rounded-carta shadow-carta transition-shadow focus:outline-none"
     >

@@ -28,16 +28,16 @@ La profundidad se **gana**: cada mazo sube de nivel conforme el grupo entra en c
 
 ## Los 6 mazos
 
-| id | Mazo | Para quién | Ícono |
-|----|------|------------|-------|
-| `amigos` | **Entre Amigos** | la banda, reuniones | 🍺 |
-| `pareja` | **Nosotros** | parejas establecidas | ❤️ |
-| `citas` | **Primera Cita** | apenas se conocen | ✦ |
-| `familia` | **En Familia** | la sobremesa, varias generaciones | 🏠 |
-| `profundo` | **Honesto** | vulnerabilidad real | 🌙 |
-| `picante` | **Sin Filtro** | grupo atrevido, +18 | 🔥 |
+| id         | Mazo             | Para quién                        | Ícono |
+| ---------- | ---------------- | --------------------------------- | ----- |
+| `amigos`   | **Entre Amigos** | la banda, reuniones               | 🍺    |
+| `pareja`   | **Nosotros**     | parejas establecidas              | ❤️    |
+| `citas`    | **Primera Cita** | apenas se conocen                 | ✦     |
+| `familia`  | **En Familia**   | la sobremesa, varias generaciones | 🏠    |
+| `profundo` | **Honesto**      | vulnerabilidad real               | 🌙    |
+| `picante`  | **Sin Filtro**   | grupo atrevido, +18               | 🔥    |
 
-Cada mazo trae 40+ cartas en 3 niveles de intimidad creciente (`ligero → medio → profundo`), más cartas especiales (`reto`, `eliges`, `todos`). *Sin Filtro* incluye cartas explícitas +18 marcadas aparte y ocultas por defecto.
+Cada mazo trae 40+ cartas en 3 niveles de intimidad creciente (`ligero → medio → profundo`), más cartas especiales (`reto`, `eliges`, `todos`). _Sin Filtro_ incluye cartas explícitas +18 marcadas aparte y ocultas por defecto.
 
 ## Cómo funciona por dentro
 
@@ -72,10 +72,10 @@ Todas las cartas viven en JSON, un archivo por mazo, en [`content/`](content/). 
 ```json
 {
   "id": "amigos-l01",
-  "nivel": "ligero",          // ligero | medio | profundo
-  "tipo": "pregunta",          // pregunta | reto | eliges | todos
+  "nivel": "ligero", // ligero | medio | profundo
+  "tipo": "pregunta", // pregunta | reto | eliges | todos
   "texto": "¿Cuál fue la última vez que lloraste de risa?",
-  "explicito": true            // opcional, solo Sin Filtro (+18)
+  "explicito": true // opcional, solo Sin Filtro (+18)
 }
 ```
 
@@ -95,12 +95,39 @@ public/             # manifest, íconos, service worker
 
 Listo para **Vercel**: importa el repo y despliega (sin variables de entorno). Next.js se autodetecta y el build prerenderiza las rutas estáticas. Opcional: activa Vercel Analytics en el dashboard.
 
+## Desarrollo y calidad
+
+Scripts:
+
+```bash
+npm run dev            # servidor de desarrollo
+npm run lint           # ESLint (next/core-web-vitals + prettier)
+npm run typecheck      # tsc --noEmit
+npm run format         # prettier --write .
+npm run format:check   # prettier --check .
+npm test               # unit tests (Vitest)
+npm run test:coverage  # tests + cobertura (coverage/lcov.info)
+npm run build          # build de producción
+```
+
+**Tests (Vitest):** lógica de barajado, helpers de SEO/listas e **integridad del contenido** (valida esquema, ids únicos y conteo de cartas explícitas de los 6 mazos). Los módulos solo-cliente (`storage`, `haptics`, `compartir`) dependen del navegador y no entran en la cobertura unitaria.
+
+**Gating de commits (husky + lint-staged):**
+
+- `pre-commit`: lint-staged (eslint --fix + prettier) y `typecheck`.
+- `commit-msg`: [Conventional Commits](https://www.conventionalcommits.org/) (commitlint).
+- `pre-push`: corre los tests.
+
+**CI (GitHub Actions):** `.github/workflows/ci.yml` corre lint, typecheck, format, tests con cobertura y build en cada push/PR a `main`.
+
+**SonarCloud:** configuración en [`sonar-project.properties`](sonar-project.properties) y workflow `.github/workflows/sonarcloud.yml`. Para activarlo: crea el proyecto en [sonarcloud.io](https://sonarcloud.io) (ajusta `sonar.projectKey`/`sonar.organization`) y agrega el secret `SONAR_TOKEN` en GitHub (Settings → Secrets → Actions). Sin el secret, el workflow se salta solo.
+
 ## Contribuir
 
-Issues y PRs son bienvenidos. Para cartas nuevas: respeta [`content/VOZ.md`](content/VOZ.md) y evita lo genérico (nada que se responda en una palabra). Para código: mantén el estilo existente y que `npm run build` pase limpio.
+Issues y PRs son bienvenidos. Para cartas nuevas: respeta [`content/VOZ.md`](content/VOZ.md) y evita lo genérico (nada que se responda en una palabra). Para código: mantén el estilo existente y que `npm run build`, `npm run lint` y `npm test` pasen limpios.
 
 ## Licencia
 
-Software libre bajo **[GNU AGPL-3.0](LICENSE)** (o posterior) — una licencia *copyleft*: eres libre de usar, estudiar, modificar y compartir este proyecto, pero cualquier versión modificada que distribuyas **o que hospedes como servicio web** debe liberar también su código fuente bajo la misma licencia.
+Software libre bajo **[GNU AGPL-3.0](LICENSE)** (o posterior) — una licencia _copyleft_: eres libre de usar, estudiar, modificar y compartir este proyecto, pero cualquier versión modificada que distribuyas **o que hospedes como servicio web** debe liberar también su código fuente bajo la misma licencia.
 
 © Los contribuidores de Entre Nos.

@@ -24,7 +24,11 @@ body {
   position: relative;
   background-color: #f4ecda;
   background-image:
-    radial-gradient(130% 80% at 50% -10%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(
+      130% 80% at 50% -10%,
+      rgba(255, 255, 255, 0.7),
+      transparent 60%
+    ),
     radial-gradient(120% 120% at 50% 120%, rgba(0, 0, 0, 0.04), transparent 60%);
 }
 .bg-fieltro::before {
