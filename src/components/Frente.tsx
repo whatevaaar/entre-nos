@@ -33,11 +33,13 @@ export default function Frente({
 
   return (
     <div
-      className="relative flex h-full w-full flex-col overflow-hidden rounded-carta px-7 py-6"
+      className="textura-naipe relative flex h-full w-full flex-col overflow-hidden rounded-carta px-7 py-6"
       style={{
         backgroundColor: papel,
         color: tinta,
         containerType: "inline-size",
+        boxShadow:
+          "inset 0 1.5px 0 rgba(255,255,255,0.35), inset 0 -16px 30px rgba(0,0,0,0.07)",
       }}
     >
       {/* motivo discreto, asomado en la esquina inferior */}

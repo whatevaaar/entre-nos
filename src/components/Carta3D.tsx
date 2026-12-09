@@ -32,8 +32,19 @@ export default function Carta3D({
           ? "Carta revelada. Toca para ocultar."
           : "Toca para revelar la carta"
       }
-      className="perspective block aspect-[2.5/3.5] w-full max-w-[22rem] cursor-pointer rounded-carta shadow-carta transition-shadow focus:outline-none"
+      className="perspective relative block aspect-[2.5/3.5] w-full max-w-[22rem] cursor-pointer rounded-carta focus:outline-none"
     >
+      {/* canto: el grosor del naipe, asoma abajo y proyecta la sombra */}
+      <div
+        aria-hidden
+        className="absolute inset-0 rounded-carta"
+        style={{
+          backgroundColor: deck.colors.tinta,
+          transform: "translateY(5px)",
+          boxShadow:
+            "0 2px 2px rgba(0,0,0,0.3), 0 14px 26px -12px rgba(0,0,0,0.55), 0 30px 46px -24px rgba(0,0,0,0.5)",
+        }}
+      />
       <motion.div
         className="preserve-3d relative h-full w-full"
         animate={{ rotateY: volteada ? 0 : 180 }}
