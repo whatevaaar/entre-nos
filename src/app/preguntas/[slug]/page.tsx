@@ -60,9 +60,9 @@ export default function ListaPage({ params }: { params: { slug: string } }) {
           {cartas.map((carta, i) => (
             <li
               key={carta.id}
-              className="flex gap-3 rounded-2xl border border-black/5 bg-white/40 px-5 py-3.5"
+              className="flex items-start gap-3.5 rounded-2xl border border-black/[0.06] bg-cremaSuave px-5 py-3.5"
             >
-              <span className="font-display text-sm font-black text-tinta/35">
+              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-tinta font-display text-xs font-black text-crema">
                 {i + 1}
               </span>
               <span className="font-display text-[1.05rem] font-semibold leading-snug text-tinta">

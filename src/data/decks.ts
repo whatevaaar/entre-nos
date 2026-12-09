@@ -19,7 +19,7 @@ export const DECKS: DeckMeta[] = [
       uiInk: "#2A1500",
       papel: "#F3D46A", // amarillo mantequilla
       tinta: "#6E2410",
-      motivo: "#D2362A", // rojo sol
+      motivo: "#A82414", // rojo profundo (buen contraste sobre el amarillo)
     },
   },
   {

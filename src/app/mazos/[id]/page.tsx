@@ -111,7 +111,11 @@ export default function MazoLanding({ params }: { params: { id: string } }) {
                     {delNivel.map((carta) => (
                       <li
                         key={carta.id}
-                        className="rounded-2xl border border-black/5 bg-white/40 px-5 py-3.5 font-display text-[1.05rem] font-semibold leading-snug text-tinta"
+                        className="rounded-2xl rounded-l-md border-l-4 px-5 py-3.5 font-display text-[1.05rem] font-semibold leading-snug text-tinta"
+                        style={{
+                          backgroundColor: `${deck.colors.papel}33`,
+                          borderColor: deck.colors.ui,
+                        }}
                       >
                         {carta.texto}
                       </li>

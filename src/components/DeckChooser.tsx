@@ -34,7 +34,7 @@ export default function DeckChooser() {
           <h1 className="font-display text-[3.4rem] font-black leading-none tracking-tight text-tinta">
             Entre Nos
           </h1>
-          <p className="mx-auto mt-3 max-w-xs text-balance font-sans text-sm leading-relaxed text-tinta/60">
+          <p className="mx-auto mt-3 max-w-sm text-balance font-sans text-[0.95rem] leading-relaxed text-tinta/80">
             Cartas para conocerse de verdad. Un solo teléfono: pásenlo entre
             ustedes o déjenlo al centro de la mesa.
           </p>

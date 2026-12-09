@@ -106,7 +106,7 @@ export default function Frente({
         ) : (
           <span
             className="font-sans text-[0.58rem] font-bold uppercase tracking-[0.3em]"
-            style={{ opacity: 0.4 }}
+            style={{ opacity: 0.55 }}
           >
             Entre Nos
           </span>
