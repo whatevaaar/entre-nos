@@ -14,7 +14,7 @@
   { "id": "amigos-l13", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Quién es el personaje más raro que te ha tocado —maestro, jefe o vecino? ¿Qué lo hacía inolvidable?" },
   { "id": "amigos-l14", "nivel": "ligero", "tipo": "eliges", "texto": "Elige a alguien de la mesa y cuéntale el primer recuerdo que tienes de él o ella." },
   { "id": "amigos-l15", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Qué mentira chiquita dijiste de niño que te metió en un problemón?" },
-  { "id": "amigos-l16", "nivel": "ligero", "tipo": "reto", "texto": "Habla con acento de otra parte —chilango, norteño, yucateco, lo que sea— y no lo sueltes hasta tu siguiente turno." },
+  { "id": "amigos-l16", "nivel": "ligero", "tipo": "reto", "texto": "Dile a la persona de enfrente qué canción le pondrías de entrada triunfal cuando llega a un lugar, y por qué esa." },
 
   { "id": "amigos-m01", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué amigo te cambió más sin siquiera proponérselo? ¿Qué se te pegó de él?" },
   { "id": "amigos-m02", "nivel": "medio", "tipo": "pregunta", "texto": "Un amigo te vio en tu peor momento. ¿Qué hizo que no se te olvida?" },

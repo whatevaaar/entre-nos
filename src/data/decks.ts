@@ -51,7 +51,7 @@ export const DECKS: DeckMeta[] = [
       uiInk: "#FFE9E0",
       papel: "#F15C43", // coral
       tinta: "#4A1205",
-      motivo: "#E7C4DE", // lila
+      motivo: "#5A1208", // vino (buen contraste sobre el coral)
     },
   },
   {
@@ -100,7 +100,7 @@ export const DECKS: DeckMeta[] = [
       uiInk: "#FFE6F5",
       papel: "#ED6AA6", // rosa caliente
       tinta: "#4A0E35",
-      motivo: "#A01267", // magenta profundo
+      motivo: "#5A0E3E", // ciruela (buen contraste sobre el rosa)
     },
   },
 ];

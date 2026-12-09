@@ -51,7 +51,13 @@ export default function MazoLanding({ params }: { params: { id: string } }) {
           <span aria-hidden>/</span> {deck.nombre}
         </nav>
 
-        <header className="flex flex-col items-center text-center">
+        <header
+          className="flex flex-col items-center rounded-[2rem] border p-7 text-center"
+          style={{
+            backgroundColor: `${deck.colors.papel}26`,
+            borderColor: `${deck.colors.ui}40`,
+          }}
+        >
           <div className="mb-6 w-[150px]">
             <Reverso deck={deck} />
           </div>

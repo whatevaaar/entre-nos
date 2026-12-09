@@ -70,17 +70,17 @@ const Casa = (
   />
 );
 
-// Luna: noche, hablar en serio (creciente limpio + estrellita).
+// Luna: noche, hablar en serio (creciente limpio + estrella de 4 puntas).
 const Luna = (
   <g>
     <path d="M58 12 A39 39 0 1 0 58 88 A31 31 0 1 1 58 12 Z" />
-    <circle cx="80" cy="30" r="5" />
+    <path d="M82 20 C83 28 84 29 92 30 C84 31 83 32 82 40 C81 32 80 31 72 30 C80 29 81 28 82 20 Z" />
   </g>
 );
 
-// Llama: íntimo / subido de tono.
+// Llama: íntimo / subido de tono (curva superior tipo fuego, no gota).
 const Llama = (
-  <path d="M52 6 C60 26 72 38 72 58 C72 78 62 93 50 93 C38 93 28 79 28 61 C28 50 37 47 42 37 C44 45 50 44 49 35 C48 24 50 14 52 6 Z" />
+  <path d="M50 93 C35 93 25 81 25 65 C25 52 34 48 39 38 C42 47 48 46 46 36 C44 25 48 16 55 8 C53 22 63 28 68 42 C72 53 75 57 75 65 C75 81 65 93 50 93 Z" />
 );
 
 const FORMAS: Record<MotivoTipo, React.ReactNode> = {
