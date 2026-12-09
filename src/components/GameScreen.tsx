@@ -1,18 +1,19 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   AnimatePresence,
   motion,
   useReducedMotion,
   type PanInfo,
+  type Variants,
 } from "framer-motion";
 import type { Carta, DeckMeta, Modo, Nivel } from "@/lib/types";
 import { ORDEN_NIVEL } from "@/lib/types";
 import { getCartas } from "@/lib/content";
-import { construirMazo } from "@/lib/shuffle";
-import { useVistas, useFavoritas } from "@/lib/storage";
+import { construirMazo, reconstruirMazo } from "@/lib/shuffle";
+import { useVistas, useFavoritas, useRetos } from "@/lib/storage";
 import { track } from "@vercel/analytics";
 import { vibrar } from "@/lib/haptics";
 import { compartirCarta } from "@/lib/compartir";
@@ -23,11 +24,71 @@ import CervezaButton from "./CervezaButton";
 const BISEL =
   "inset 0 1.5px 0 rgba(255,255,255,0.35), inset 0 -16px 30px rgba(0,0,0,0.07)";
 
+// --- Animación de la carta (ver nota de diseño en el PR) --------------------
+// Springs subamortiguados (ζ≈0.66–0.69): arranque lento, aceleración y un
+// pequeño asentamiento. Duración percibida ~500–650 ms (dentro de 450–700).
+const SPRING_ENTRA = {
+  type: "spring",
+  stiffness: 170,
+  damping: 18,
+  mass: 1.1,
+} as const;
+const SPRING_SALE = {
+  type: "spring",
+  stiffness: 150,
+  damping: 19,
+  mass: 1.25,
+} as const;
+
+// La carta entrante (siguiente) sube sutil desde abajo y asienta; la saliente
+// vuela en diagonal según la dirección del gesto, rota y se encoge (se "levanta
+// de la mesa"). `custom` = dirección: -1 avanzar (sale a la izq), +1 retroceder.
+const varianteCarta: Variants = {
+  entra: { opacity: 0, scale: 0.94, y: 22, x: 0, rotate: 0 },
+  centro: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    x: 0,
+    rotate: 0,
+    transition: SPRING_ENTRA,
+  },
+  sale: (dir: number) => ({
+    opacity: 0,
+    x: dir * 480,
+    y: 56,
+    rotate: dir * 13,
+    scale: 0.84,
+    transition: SPRING_SALE,
+  }),
+};
+
+// Sombra ligada a la "altura": al salir, la carta se levanta → sombra más
+// grande y difusa (escala arriba) y un poco más tenue. Solo transform/opacity.
+const varianteSombra: Variants = {
+  entra: { opacity: 0.12, scale: 0.9 },
+  centro: { opacity: 0.34, scale: 1, transition: SPRING_ENTRA },
+  sale: { opacity: 0.2, scale: 1.3, transition: SPRING_SALE },
+};
+
+// prefers-reduced-motion: sin desplazamientos ni rotación, solo opacidad corta.
+const varianteCartaReduce: Variants = {
+  entra: { opacity: 0 },
+  centro: { opacity: 1, transition: { duration: 0.12 } },
+  sale: { opacity: 0, transition: { duration: 0.12 } },
+};
+
 export default function GameScreen({ deck }: { deck: DeckMeta }) {
   const reduce = useReducedMotion();
   const todas = useMemo(() => getCartas(deck.id), [deck.id]);
   const { vistas, marcarVista, hidratado: vHidratado } = useVistas(deck.id);
   const { esFavorita, alternar, hidratado: fHidratado } = useFavoritas();
+  const { incluirRetos, setIncluirRetos, hidratado: rHidratado } = useRetos();
+  // ¿Este deck tiene retos? Solo entonces mostramos su toggle.
+  const tieneRetos = useMemo(
+    () => todas.some((c) => c.tipo === "reto"),
+    [todas],
+  );
 
   // Pantalla de entrada: para mazos +18 y/o configurables (pareja vs grupo).
   const necesitaEntrada = !!deck.adulto || deck.audiencia === "ambos";
@@ -44,26 +105,66 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
   const [anuncio, setAnuncio] = useState<Nivel | null>(null);
   const [anunciados, setAnunciados] = useState<Set<Nivel>>(new Set());
 
-  // Construye el mazo una vez hidratado el estado persistido.
+  // Base de cartas según los toggles actuales (+18 y retos) y el modo.
+  const calcularBase = useCallback(
+    (incExplicitas: boolean, incRetos: boolean) => {
+      let b =
+        deck.adulto && !incExplicitas
+          ? todas.filter((c) => !c.explicito)
+          : todas;
+      if (!incRetos) b = b.filter((c) => c.tipo !== "reto");
+      return b.filter((c) => !c.solo || c.solo === modo);
+    },
+    [todas, deck.adulto, modo],
+  );
+
+  // Construcción inicial: solo al hidratar o cambiar de deck/modo. Los toggles
+  // NO rebarajan aquí (eso lo hace reconstruirMazo preservando la posición).
   useEffect(() => {
-    if (!vHidratado) return;
-    const base = (
-      deck.adulto && !incluirExplicitas
-        ? todas.filter((c) => !c.explicito)
-        : todas
-    ).filter((c) => !c.solo || c.solo === modo);
-    setMazo(construirMazo(base, new Set(vistas)));
+    if (!vHidratado || !rHidratado) return;
+    setMazo(
+      construirMazo(
+        calcularBase(incluirExplicitas, incluirRetos),
+        new Set(vistas),
+      ),
+    );
     setIndice(0);
     setVolteada(false);
     setAnuncio(null);
     setAnunciados(new Set());
-    // No dependemos de `vistas` para no rebarajar a media sesión.
+    // No dependemos de `vistas` ni de los toggles para no rebarajar a media sesión.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [vHidratado, incluirExplicitas, deck.id, modo]);
+  }, [vHidratado, rHidratado, deck.id, modo]);
+
+  // Toggle a media sesión: reconstruye el mazo sin perder la posición actual.
+  function reconstruirConservando(base: Carta[]) {
+    const { mazo: m, indice: i } = reconstruirMazo(
+      base,
+      mazo,
+      indice,
+      new Set(vistas),
+    );
+    setMazo(m);
+    setIndice(i);
+    vibrar(8);
+  }
+
+  function alternarExplicitas() {
+    const next = !incluirExplicitas;
+    setIncluirExplicitas(next);
+    reconstruirConservando(calcularBase(next, incluirRetos));
+  }
+
+  function alternarRetos() {
+    const next = !incluirRetos;
+    setIncluirRetos(next);
+    reconstruirConservando(calcularBase(incluirExplicitas, next));
+  }
 
   const carta = mazo[indice];
   const total = mazo.length;
-  const termino = vHidratado && total > 0 && indice >= total;
+  const listo = vHidratado && rHidratado;
+  const termino = listo && total > 0 && indice >= total;
 
   function voltear() {
     if (!carta) return;
@@ -111,12 +212,12 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
   }
 
   function reiniciar() {
-    const base = (
-      deck.adulto && !incluirExplicitas
-        ? todas.filter((c) => !c.explicito)
-        : todas
-    ).filter((c) => !c.solo || c.solo === modo);
-    setMazo(construirMazo(base, new Set(vistas)));
+    setMazo(
+      construirMazo(
+        calcularBase(incluirExplicitas, incluirRetos),
+        new Set(vistas),
+      ),
+    );
     setIndice(0);
     setVolteada(false);
     setAnuncio(null);
@@ -161,29 +262,39 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
           <p className="flex-1 truncate text-center font-display text-base font-extrabold leading-none text-tinta">
             {deck.nombre}
           </p>
-          <div className="flex w-auto min-w-[52px] items-center justify-end gap-2">
-            {/* Compartir: acción secundaria, fuera de la zona de juego */}
-            {!termino && carta && volteada && (
-              <button
-                type="button"
-                onClick={compartir}
-                aria-label="Compartir esta carta como imagen"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-tinta/50 transition-colors hover:text-tinta"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-[1.15rem] w-[1.15rem]"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden
+          <div className="flex min-w-[52px] items-center justify-end gap-2">
+            {/* Compartir: espacio reservado siempre; solo cambia opacidad para
+                no mover el contador (sin layout shift). */}
+            {(() => {
+              const mostrar = !termino && !!carta && volteada;
+              return (
+                <button
+                  type="button"
+                  onClick={compartir}
+                  aria-label="Compartir esta carta como imagen"
+                  aria-hidden={!mostrar}
+                  tabIndex={mostrar ? 0 : -1}
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-tinta/50 transition-opacity hover:text-tinta"
+                  style={{
+                    opacity: mostrar ? 1 : 0,
+                    pointerEvents: mostrar ? "auto" : "none",
+                  }}
                 >
-                  <path d="M12 16V4M12 4 8 8M12 4l4 4M5 13v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5" />
-                </svg>
-              </button>
-            )}
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-[1.15rem] w-[1.15rem]"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden
+                  >
+                    <path d="M12 16V4M12 4 8 8M12 4l4 4M5 13v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5" />
+                  </svg>
+                </button>
+              );
+            })()}
             <span className="font-sans text-sm tabular-nums text-tinta/50">
               {total > 0 ? `${Math.min(indice + 1, total)}/${total}` : "—"}
             </span>
@@ -202,70 +313,66 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
 
         {/* Zona de carta */}
         <div className="perspective relative flex flex-1 items-center justify-center py-5">
-          {!vHidratado && (
-            <div className="aspect-[2.5/3.5] w-full max-w-[22rem] animate-pulse rounded-carta bg-black/5" />
-          )}
-
-          {vHidratado && anuncio && (
-            <TransicionNivel
-              deck={deck}
-              nivel={anuncio}
-              onSeguir={() => setAnuncio(null)}
-            />
-          )}
-
-          {vHidratado && !anuncio && !termino && carta && (
-            // Stage de tamaño fijo (proporción de carta): la que sale y la que
-            // entra se ENCIMAN aquí (cada una absolute inset-0) en vez de
-            // apilarse, así el centrado no se rompe y no hay reflow.
-            <div className="relative mx-auto aspect-[2.5/3.5] w-full max-w-[22rem]">
-              <AnimatePresence initial={false}>
-                <motion.div
-                  key={carta.id}
-                  className="absolute inset-0"
-                  onPanEnd={reduce ? undefined : onPanEnd}
-                  initial={reduce ? false : { opacity: 0, scale: 0.92 }}
-                  animate={{
-                    opacity: 1,
-                    scale: 1,
-                    transition: { type: "spring", stiffness: 480, damping: 40 },
-                  }}
-                  exit={
-                    reduce
-                      ? { opacity: 0 }
-                      : {
-                          opacity: 0,
-                          scale: 0.9,
-                          x: salida * 340,
-                          rotate: salida * 7,
-                          transition: {
-                            type: "spring",
-                            stiffness: 380,
-                            damping: 34,
-                          },
-                        }
-                  }
-                >
-                  <Carta3D
-                    carta={carta}
-                    deck={deck}
-                    volteada={volteada}
-                    onVoltear={volteada ? avanzar : voltear}
-                  />
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          )}
-
-          {vHidratado && !anuncio && termino && (
+          {listo && !anuncio && termino ? (
             <FinDeMazo deck={deck} onReiniciar={reiniciar} />
+          ) : (
+            // Stage de tamaño fijo: SIEMPRE presente mientras se juega, para
+            // reservar el espacio y evitar layout shift al voltear/saltar.
+            <div className="relative mx-auto aspect-[2.5/3.5] w-full max-w-[22rem]">
+              {!listo && (
+                <div className="absolute inset-0 animate-pulse rounded-carta bg-black/5" />
+              )}
+
+              {listo && anuncio && (
+                <TransicionNivel
+                  deck={deck}
+                  nivel={anuncio}
+                  onSeguir={() => setAnuncio(null)}
+                />
+              )}
+
+              {listo && !anuncio && !termino && carta && (
+                // La carta que sale y la que entra se ENCIMAN (cada una absolute
+                // inset-0) en vez de apilarse: el centrado no se rompe y no hay
+                // reflow. `custom={salida}` da la dirección del gesto a la salida.
+                <AnimatePresence initial={false} custom={salida}>
+                  <motion.div
+                    key={carta.id}
+                    className="absolute inset-0"
+                    custom={salida}
+                    onPanEnd={reduce ? undefined : onPanEnd}
+                    variants={reduce ? varianteCartaReduce : varianteCarta}
+                    initial="entra"
+                    animate="centro"
+                    exit="sale"
+                  >
+                    {/* Sombra ligada a la altura (solo transform/opacity) */}
+                    {!reduce && (
+                      <motion.div
+                        aria-hidden
+                        variants={varianteSombra}
+                        className="absolute inset-x-6 bottom-3 top-10 rounded-carta bg-black/70 blur-2xl"
+                        style={{ zIndex: -1 }}
+                      />
+                    )}
+                    <Carta3D
+                      carta={carta}
+                      deck={deck}
+                      volteada={volteada}
+                      onVoltear={volteada ? avanzar : voltear}
+                    />
+                  </motion.div>
+                </AnimatePresence>
+              )}
+            </div>
           )}
         </div>
 
         {/* Controles (ocultos en transición y al terminar) */}
-        {vHidratado && !anuncio && !termino && carta && (
+        {listo && !anuncio && !termino && carta && (
           <div className="mt-auto">
-            <p className="mb-4 text-center font-sans text-xs text-tinta/40">
+            {/* Altura fija: el texto cambia pero no mueve nada debajo. */}
+            <p className="mb-4 flex h-4 items-center justify-center text-center font-sans text-xs text-tinta/40">
               {volteada
                 ? "Toca la carta o Siguiente para avanzar"
                 : "Toca la carta para revelar"}
@@ -309,49 +416,74 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
               </button>
             </div>
 
-            {/* Saltar: secundario claro, solo antes de revelar (al revelar,
-                "Siguiente" ya cumple esa función y evita botones que compiten) */}
-            {!volteada && (
-              <button
-                type="button"
-                onClick={avanzar}
-                className="mx-auto mt-3 flex h-11 items-center justify-center rounded-full border border-black/15 px-6 font-sans text-sm font-semibold text-tinta/60 transition-colors hover:border-black/30 hover:text-tinta"
-              >
-                Saltar esta carta
-              </button>
-            )}
+            {/* Saltar: SIEMPRE visible, misma posición (carta oculta o volteada). */}
+            <button
+              type="button"
+              onClick={avanzar}
+              className="mx-auto mt-3 flex h-11 items-center justify-center rounded-full border border-black/15 px-6 font-sans text-sm font-semibold text-tinta/60 transition-colors hover:border-black/30 hover:text-tinta"
+            >
+              Saltar esta carta
+            </button>
 
-            {/* Toggle de explícitas (solo deck adulto) */}
-            {deck.adulto && (
-              <button
-                type="button"
-                onClick={() => setIncluirExplicitas((v) => !v)}
-                className="mt-4 flex w-full items-center justify-center gap-2 font-sans text-xs text-tinta/50"
-              >
-                <span
-                  className="flex h-4 w-7 items-center rounded-full p-0.5 transition-colors"
-                  style={{
-                    backgroundColor: incluirExplicitas
-                      ? deck.colors.ui
-                      : "rgba(0,0,0,0.15)",
-                  }}
-                >
-                  <span
-                    className="h-3 w-3 rounded-full bg-crema transition-transform"
-                    style={{
-                      transform: incluirExplicitas
-                        ? "translateX(12px)"
-                        : "translateX(0)",
-                    }}
+            {/* Toggles de sesión (retos y +18). Reservan su espacio desde el
+                inicio; no mutan al voltear la carta. */}
+            {(tieneRetos || deck.adulto) && (
+              <div className="mt-4 flex flex-col items-center gap-2.5">
+                {tieneRetos && (
+                  <TogglePref
+                    activo={incluirRetos}
+                    onToggle={alternarRetos}
+                    color={deck.colors.ui}
+                    label="Incluir retos"
                   />
-                </span>
-                Incluir cartas explícitas 18+ (reinicia el mazo)
-              </button>
+                )}
+                {deck.adulto && (
+                  <TogglePref
+                    activo={incluirExplicitas}
+                    onToggle={alternarExplicitas}
+                    color={deck.colors.ui}
+                    label="Incluir cartas explícitas 18+"
+                  />
+                )}
+              </div>
             )}
           </div>
         )}
       </div>
     </main>
+  );
+}
+
+function TogglePref({
+  activo,
+  onToggle,
+  color,
+  label,
+}: {
+  activo: boolean;
+  onToggle: () => void;
+  color: string;
+  label: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      role="switch"
+      aria-checked={activo}
+      className="flex items-center justify-center gap-2 font-sans text-xs text-tinta/50"
+    >
+      <span
+        className="flex h-4 w-7 items-center rounded-full p-0.5 transition-colors"
+        style={{ backgroundColor: activo ? color : "rgba(0,0,0,0.15)" }}
+      >
+        <span
+          className="h-3 w-3 rounded-full bg-crema transition-transform"
+          style={{ transform: activo ? "translateX(12px)" : "translateX(0)" }}
+        />
+      </span>
+      {label}
+    </button>
   );
 }
 

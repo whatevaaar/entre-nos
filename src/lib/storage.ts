@@ -66,6 +66,23 @@ export function useVistas(deckId: string) {
   return { vistas: valor, marcarVista, reiniciar, hidratado } as const;
 }
 
+/**
+ * Preferencia global: incluir cartas de tipo "reto" en los mazos.
+ * Encendida por defecto (el diseño original ya mezclaba retos). Se recuerda
+ * entre sesiones y aplica a todos los decks.
+ */
+export function useRetos() {
+  const { valor, set, hidratado } = usePersistente<boolean>(
+    "incluirRetos",
+    true,
+  );
+  return {
+    incluirRetos: valor,
+    setIncluirRetos: set,
+    hidratado,
+  } as const;
+}
+
 export function useFavoritas() {
   const { valor, set, hidratado } = usePersistente<string[]>("favoritas", []);
   const alternar = useCallback(
