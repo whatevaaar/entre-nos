@@ -8,8 +8,8 @@ import {
   useReducedMotion,
   type PanInfo,
 } from "framer-motion";
-import type { Carta, DeckMeta } from "@/lib/types";
-import { ETIQUETA_NIVEL } from "@/lib/types";
+import type { Carta, DeckMeta, Nivel } from "@/lib/types";
+import { ORDEN_NIVEL } from "@/lib/types";
 import { getCartas } from "@/lib/content";
 import { construirMazo } from "@/lib/shuffle";
 import { useVistas, useFavoritas } from "@/lib/storage";
@@ -17,6 +17,7 @@ import { track } from "@vercel/analytics";
 import { vibrar } from "@/lib/haptics";
 import { compartirCarta } from "@/lib/compartir";
 import Carta3D from "./Carta3D";
+import Reverso from "./Reverso";
 import CervezaButton from "./CervezaButton";
 
 export default function GameScreen({ deck }: { deck: DeckMeta }) {
@@ -25,12 +26,16 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
   const { vistas, marcarVista, hidratado: vHidratado } = useVistas(deck.id);
   const { esFavorita, alternar, hidratado: fHidratado } = useFavoritas();
 
+  // Barrera de entrada para mazos adultos: se entra a propósito, no de golpe.
+  const [mostrarIntro, setMostrarIntro] = useState(!!deck.adulto);
   const [incluirExplicitas, setIncluirExplicitas] = useState(false);
   const [mazo, setMazo] = useState<Carta[]>([]);
   const [indice, setIndice] = useState(0);
   const [volteada, setVolteada] = useState(false);
   const [salida, setSalida] = useState(-1);
-  const [nivelAnterior, setNivelAnterior] = useState<string | null>(null);
+  // Transición entre niveles: avisa antes de ir más hondo (una vez por nivel).
+  const [anuncio, setAnuncio] = useState<Nivel | null>(null);
+  const [anunciados, setAnunciados] = useState<Set<Nivel>>(new Set());
 
   // Construye el mazo una vez hidratado el estado persistido.
   useEffect(() => {
@@ -42,6 +47,8 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
     setMazo(construirMazo(base, new Set(vistas)));
     setIndice(0);
     setVolteada(false);
+    setAnuncio(null);
+    setAnunciados(new Set());
     // No dependemos de `vistas` para no rebarajar a media sesión.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vHidratado, incluirExplicitas, deck.id]);
@@ -49,13 +56,6 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
   const carta = mazo[indice];
   const total = mazo.length;
   const termino = vHidratado && total > 0 && indice >= total;
-
-  // Banner al cambiar de nivel.
-  useEffect(() => {
-    if (carta) setNivelAnterior(carta.nivel);
-  }, [carta]);
-  const cambioNivel =
-    carta && nivelAnterior !== null && carta.nivel !== nivelAnterior;
 
   function voltear() {
     if (!carta) return;
@@ -70,10 +70,28 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
   }
 
   function avanzar() {
+    if (!carta) return;
+    const prox = mazo[indice + 1];
+    // Si la próxima carta sube de nivel y aún no avisamos ese nivel, pausa.
+    if (
+      prox &&
+      ORDEN_NIVEL[prox.nivel] > ORDEN_NIVEL[carta.nivel] &&
+      !anunciados.has(prox.nivel)
+    ) {
+      setAnuncio(prox.nivel);
+      setAnunciados((s) => new Set(s).add(prox.nivel));
+    }
     setSalida(-1);
     setVolteada(false);
     setIndice((i) => i + 1);
     vibrar(8);
+  }
+
+  function retroceder() {
+    if (indice === 0) return;
+    setSalida(1);
+    setVolteada(false);
+    setIndice((i) => i - 1);
   }
 
   async function compartir() {
@@ -92,36 +110,30 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
     setMazo(construirMazo(base, new Set(vistas)));
     setIndice(0);
     setVolteada(false);
+    setAnuncio(null);
+    setAnunciados(new Set());
   }
 
   function onPanEnd(_: unknown, info: PanInfo) {
-    if (info.offset.x < -90 || info.velocity.x < -500) {
-      setSalida(-1);
-      setVolteada(false);
-      setIndice((i) => i + 1);
-      vibrar(8);
-    } else if (info.offset.x > 90 && indice > 0) {
-      setSalida(1);
-      setVolteada(false);
-      setIndice((i) => i - 1);
-    }
+    if (info.offset.x < -90 || info.velocity.x < -500) avanzar();
+    else if (info.offset.x > 90) retroceder();
   }
 
   const progreso = total > 0 ? Math.min(indice, total) / total : 0;
 
+  // Barrera de entrada (18+).
+  if (mostrarIntro) {
+    return <IntroAdulto deck={deck} onEntrar={() => setMostrarIntro(false)} />;
+  }
+
   return (
     <main
       className="bg-fieltro flex min-h-[100dvh] flex-col px-5 pb-8 pt-5"
-      style={
-        {
-          // acento del deck para detalles de UI
-          ["--acc" as string]: deck.colors.ui,
-        } as React.CSSProperties
-      }
+      style={{ ["--acc" as string]: deck.colors.ui } as React.CSSProperties}
     >
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col">
         {/* Barra superior */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           <Link
             href="/"
             className="flex items-center gap-1.5 font-sans text-sm text-tinta/60 transition-colors hover:text-tinta"
@@ -129,14 +141,36 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
           >
             <span aria-hidden>←</span> Mazos
           </Link>
-          <div className="text-center">
-            <p className="font-display text-base font-extrabold leading-none text-tinta">
-              {deck.nombre}
-            </p>
+          <p className="flex-1 truncate text-center font-display text-base font-extrabold leading-none text-tinta">
+            {deck.nombre}
+          </p>
+          <div className="flex w-auto min-w-[52px] items-center justify-end gap-2">
+            {/* Compartir: acción secundaria, fuera de la zona de juego */}
+            {!termino && carta && volteada && (
+              <button
+                type="button"
+                onClick={compartir}
+                aria-label="Compartir esta carta como imagen"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-tinta/50 transition-colors hover:text-tinta"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-[1.15rem] w-[1.15rem]"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                >
+                  <path d="M12 16V4M12 4 8 8M12 4l4 4M5 13v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5" />
+                </svg>
+              </button>
+            )}
+            <span className="font-sans text-sm tabular-nums text-tinta/50">
+              {total > 0 ? `${Math.min(indice + 1, total)}/${total}` : "—"}
+            </span>
           </div>
-          <span className="w-[52px] text-right font-sans text-sm tabular-nums text-tinta/50">
-            {total > 0 ? `${Math.min(indice + 1, total)}/${total}` : "—"}
-          </span>
         </div>
 
         {/* Barra de progreso */}
@@ -155,10 +189,15 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
             <div className="aspect-[2.5/3.5] w-full max-w-[22rem] animate-pulse rounded-carta bg-black/5" />
           )}
 
-          {vHidratado && !termino && carta && (
-            // Contenedor estable y centrado; el drag vive DENTRO (si el
-            // elemento con drag es también el centrado por flex, framer
-            // recalcula mal su origen y descentra la carta tras el tap).
+          {vHidratado && anuncio && (
+            <TransicionNivel
+              deck={deck}
+              nivel={anuncio}
+              onSeguir={() => setAnuncio(null)}
+            />
+          )}
+
+          {vHidratado && !anuncio && !termino && carta && (
             <div className="mx-auto w-full max-w-[22rem]">
               <AnimatePresence initial={false}>
                 <motion.div
@@ -190,34 +229,13 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
             </div>
           )}
 
-          {termino && <FinDeMazo deck={deck} onReiniciar={reiniciar} />}
-
-          {/* Banner de cambio de nivel */}
-          <AnimatePresence>
-            {cambioNivel && volteada && carta && (
-              <motion.div
-                key={`nivel-${carta.nivel}`}
-                className="pointer-events-none absolute left-1/2 top-2 -translate-x-1/2"
-                initial={{ opacity: 0, y: -8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-              >
-                <span
-                  className="rounded-full px-4 py-1.5 font-display text-xs font-bold uppercase tracking-wider"
-                  style={{
-                    backgroundColor: deck.colors.ui,
-                    color: deck.colors.uiInk,
-                  }}
-                >
-                  {ETIQUETA_NIVEL[carta.nivel]}
-                </span>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {vHidratado && !anuncio && termino && (
+            <FinDeMazo deck={deck} onReiniciar={reiniciar} />
+          )}
         </div>
 
-        {/* Controles */}
-        {vHidratado && !termino && carta && (
+        {/* Controles (ocultos en transición y al terminar) */}
+        {vHidratado && !anuncio && !termino && carta && (
           <div className="mt-auto">
             <p className="mb-4 text-center font-sans text-xs text-tinta/40">
               {volteada
@@ -238,7 +256,7 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
                     ? "Quitar de favoritas"
                     : "Guardar en favoritas"
                 }
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-black/10 bg-black/[0.04] text-lg transition-colors"
+                className="flex h-14 w-14 items-center justify-center rounded-full border border-black/10 bg-black/[0.04] text-xl transition-colors"
                 style={{
                   color:
                     fHidratado && esFavorita(carta.id)
@@ -248,29 +266,6 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
               >
                 {fHidratado && esFavorita(carta.id) ? "♥" : "♡"}
               </button>
-
-              {/* Compartir carta como imagen (solo al revelar) */}
-              {volteada && (
-                <button
-                  type="button"
-                  onClick={compartir}
-                  aria-label="Compartir esta carta como imagen"
-                  className="flex h-12 w-12 items-center justify-center rounded-full border border-black/10 bg-black/[0.04] text-tinta/55 transition-colors"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-5 w-5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden
-                  >
-                    <path d="M12 16V4M12 4 8 8M12 4l4 4M5 13v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5" />
-                  </svg>
-                </button>
-              )}
 
               {/* Acción principal: revelar o avanzar */}
               <button
@@ -324,6 +319,119 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
             )}
           </div>
         )}
+      </div>
+    </main>
+  );
+}
+
+const TRANSICION: Record<Nivel, { titulo: string; texto: string }> = {
+  ligero: { titulo: "", texto: "" },
+  medio: {
+    titulo: "Suben de nivel",
+    texto:
+      "Ya entraron en calor. Vienen preguntas un poco más personales. ¿Le seguimos?",
+  },
+  profundo: {
+    titulo: "Lo más hondo",
+    texto:
+      "Ahora sí, preguntas para bajar la guardia. Solo si el grupo ya está en confianza.",
+  },
+};
+
+function TransicionNivel({
+  deck,
+  nivel,
+  onSeguir,
+}: {
+  deck: DeckMeta;
+  nivel: Nivel;
+  onSeguir: () => void;
+}) {
+  const { titulo, texto } = TRANSICION[nivel];
+  return (
+    <motion.div
+      className="flex flex-col items-center px-4 text-center"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+    >
+      <span
+        className="rounded-full px-4 py-1.5 font-display text-xs font-bold uppercase tracking-wider"
+        style={{ backgroundColor: deck.colors.ui, color: deck.colors.uiInk }}
+      >
+        {titulo}
+      </span>
+      <p className="mt-6 max-w-xs text-balance font-display text-2xl font-extrabold leading-tight text-tinta">
+        {texto}
+      </p>
+      <button
+        type="button"
+        onClick={onSeguir}
+        className="mt-8 rounded-full px-10 py-3.5 font-display text-lg font-extrabold"
+        style={{ backgroundColor: deck.colors.ui, color: deck.colors.uiInk }}
+      >
+        Le seguimos
+      </button>
+    </motion.div>
+  );
+}
+
+function IntroAdulto({
+  deck,
+  onEntrar,
+}: {
+  deck: DeckMeta;
+  onEntrar: () => void;
+}) {
+  return (
+    <main className="bg-fieltro flex min-h-[100dvh] flex-col px-5 pb-8 pt-5">
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col">
+        <Link
+          href="/"
+          className="flex items-center gap-1.5 font-sans text-sm text-tinta/60 transition-colors hover:text-tinta"
+          aria-label="Volver a los mazos"
+        >
+          <span aria-hidden>←</span> Mazos
+        </Link>
+
+        <div className="flex flex-1 flex-col items-center justify-center text-center">
+          <div className="w-[128px]">
+            <Reverso deck={deck} />
+          </div>
+          <span
+            className="mt-6 rounded-full px-3 py-1 font-display text-xs font-black uppercase tracking-wider"
+            style={{
+              backgroundColor: deck.colors.ui,
+              color: deck.colors.uiInk,
+            }}
+          >
+            Solo +18
+          </span>
+          <h1 className="mt-4 font-display text-3xl font-black text-tinta">
+            {deck.nombre}
+          </h1>
+          <p className="mx-auto mt-3 max-w-xs text-balance font-sans text-sm leading-relaxed text-tinta/70">
+            Este mazo sube de tono poco a poco: empieza ligero y se va poniendo
+            atrevido. Las cartas explícitas vienen ocultas tras un interruptor y
+            solo salen si ustedes quieren. Jueguen con confianza y sin pena.
+          </p>
+          <button
+            type="button"
+            onClick={onEntrar}
+            className="mt-8 rounded-full px-10 py-3.5 font-display text-lg font-extrabold"
+            style={{
+              backgroundColor: deck.colors.ui,
+              color: deck.colors.uiInk,
+            }}
+          >
+            Entrar
+          </button>
+          <Link
+            href="/"
+            className="mt-4 font-sans text-sm text-tinta/50 hover:text-tinta"
+          >
+            Mejor elijo otro mazo
+          </Link>
+        </div>
       </div>
     </main>
   );
