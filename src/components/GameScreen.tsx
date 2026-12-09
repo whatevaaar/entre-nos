@@ -225,7 +225,7 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
                     carta={carta}
                     deck={deck}
                     volteada={volteada}
-                    onVoltear={voltear}
+                    onVoltear={volteada ? avanzar : voltear}
                   />
                 </motion.div>
               </AnimatePresence>
@@ -242,7 +242,7 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
           <div className="mt-auto">
             <p className="mb-4 text-center font-sans text-xs text-tinta/40">
               {volteada
-                ? "Desliza ← para la siguiente"
+                ? "Toca la carta o Siguiente para avanzar"
                 : "Toca la carta para revelar"}
             </p>
             <div className="flex items-center justify-center gap-3">
@@ -284,14 +284,17 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
               </button>
             </div>
 
-            {/* Saltar, discreto: nunca debe gritar más que jugar */}
-            <button
-              type="button"
-              onClick={avanzar}
-              className="mx-auto mt-3 block font-sans text-xs text-tinta/45 underline-offset-4 hover:underline"
-            >
-              Saltar esta carta
-            </button>
+            {/* Saltar: secundario claro, solo antes de revelar (al revelar,
+                "Siguiente" ya cumple esa función y evita botones que compiten) */}
+            {!volteada && (
+              <button
+                type="button"
+                onClick={avanzar}
+                className="mx-auto mt-3 flex h-11 items-center justify-center rounded-full border border-black/15 px-6 font-sans text-sm font-semibold text-tinta/60 transition-colors hover:border-black/30 hover:text-tinta"
+              >
+                Saltar esta carta
+              </button>
+            )}
 
             {/* Toggle de explícitas (solo deck adulto) */}
             {deck.adulto && (

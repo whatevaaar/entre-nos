@@ -29,7 +29,7 @@ export default function Carta3D({
       aria-pressed={volteada}
       aria-label={
         volteada
-          ? "Carta revelada. Toca para ocultar."
+          ? "Carta revelada. Toca para la siguiente."
           : "Toca para revelar la carta"
       }
       className="perspective relative block aspect-[2.5/3.5] w-full max-w-[22rem] cursor-pointer rounded-carta focus:outline-none"

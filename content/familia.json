@@ -39,7 +39,7 @@
   { "id": "familia-p07", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué conversación pendiente te gustaría tener con alguien de tu familia antes de que ya no se pueda?" },
   { "id": "familia-p08", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué cargaste de niño que no te tocaba cargar? ¿Quién debió sostenerte ahí?" },
   { "id": "familia-p09", "nivel": "profundo", "tipo": "pregunta", "texto": "¿A quién de tu familia te pareces más de lo que te gustaría admitir? ¿En qué se nota?" },
-  { "id": "familia-p10", "nivel": "profundo", "tipo": "reto", "texto": "Llámale o déjale un audio ahorita a alguien de tu familia solo para decirle algo bueno. Sin ocasión, nada más porque sí." },
+  { "id": "familia-p10", "nivel": "profundo", "tipo": "reto", "texto": "Dile a la mesa eso bueno que casi nunca le dices a alguien de tu familia. En voz alta, como si lo tuvieras aquí enfrente." },
   { "id": "familia-p11", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué lugar vacío dejó en la mesa alguien que ya no está? ¿Qué se llevó con él?" },
   { "id": "familia-p12", "nivel": "profundo", "tipo": "pregunta", "texto": "Si pudieras sentar de nuevo a toda tu familia a una sola comida, ¿a quién pondrías a tu lado y con qué empezarías?" },
   { "id": "familia-p13", "nivel": "profundo", "tipo": "todos", "texto": "Todos por turnos: díganle a alguien de la mesa qué parte de su familia ven brillar en él o ella." }
