@@ -215,25 +215,36 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
           )}
 
           {vHidratado && !anuncio && !termino && carta && (
-            <div className="mx-auto w-full max-w-[22rem]">
+            // Stage de tamaño fijo (proporción de carta): la que sale y la que
+            // entra se ENCIMAN aquí (cada una absolute inset-0) en vez de
+            // apilarse, así el centrado no se rompe y no hay reflow.
+            <div className="relative mx-auto aspect-[2.5/3.5] w-full max-w-[22rem]">
               <AnimatePresence initial={false}>
                 <motion.div
                   key={carta.id}
-                  className="w-full"
+                  className="absolute inset-0"
                   onPanEnd={reduce ? undefined : onPanEnd}
-                  initial={reduce ? false : { opacity: 0, scale: 0.94 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={reduce ? false : { opacity: 0, scale: 0.92 }}
+                  animate={{
+                    opacity: 1,
+                    scale: 1,
+                    transition: { type: "spring", stiffness: 480, damping: 40 },
+                  }}
                   exit={
                     reduce
                       ? { opacity: 0 }
                       : {
                           opacity: 0,
                           scale: 0.9,
-                          x: salida * 320,
-                          rotate: salida * 8,
+                          x: salida * 340,
+                          rotate: salida * 7,
+                          transition: {
+                            type: "spring",
+                            stiffness: 380,
+                            damping: 34,
+                          },
                         }
                   }
-                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 >
                   <Carta3D
                     carta={carta}

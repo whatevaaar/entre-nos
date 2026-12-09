@@ -32,7 +32,7 @@ export default function Carta3D({
           ? "Carta revelada. Toca para la siguiente."
           : "Toca para revelar la carta"
       }
-      className="perspective relative block aspect-[2.5/3.5] w-full max-w-[22rem] cursor-pointer rounded-carta focus:outline-none"
+      className="perspective relative block h-full w-full cursor-pointer rounded-carta focus:outline-none"
     >
       {/* canto: el grosor del naipe, asoma abajo y proyecta la sombra */}
       <div
