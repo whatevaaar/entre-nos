@@ -30,7 +30,7 @@
   { "id": "pareja-p01", "nivel": "profundo", "tipo": "pregunta", "texto": "Si mañana yo perdiera todos nuestros recuerdos, ¿qué historia me volverías a contar primero?" },
   { "id": "pareja-p02", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué has dejado por lo nuestro que crees que no he notado? Dímelo." },
   { "id": "pareja-p03", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué sueño tuyo sientes que pusiste en pausa por lo nuestro? Hablemos de él en serio." },
-  { "id": "pareja-p04", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué te da más miedo: que yo cambie demasiado o que no cambie nada?" },
+  { "id": "pareja-p04", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué cambio mío te daría miedo, y cuál llevas tiempo esperando que llegue?" },
   { "id": "pareja-p05", "nivel": "profundo", "tipo": "pregunta", "texto": "¿En qué te he dejado solo últimamente, aunque empezara como algo chiquito?" },
   { "id": "pareja-p06", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué parte de ti todavía no se siente segura conmigo? ¿Qué de mí ayudaría?" },
   { "id": "pareja-p07", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Cómo quieres que te acompañe en tu peor momento? No lo que crees que debería hacer; lo que de veras necesitas." },

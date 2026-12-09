@@ -15,7 +15,7 @@
   { "id": "familia-l14", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Qué canción suena y tu familia ya sabe que o se ponen a llorar o se ponen a bailar?" },
   { "id": "familia-l15", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Cuál fue el castigo más memorable que te pusieron de chico? Neta, ¿te lo merecías?" },
 
-  { "id": "familia-m01", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué papel te tocó en la familia —el responsable, el payaso, el rebelde— y quién te lo puso?" },
+  { "id": "familia-m01", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué papel te tocó cargar en tu familia, y quién te lo puso encima?" },
   { "id": "familia-m02", "nivel": "medio", "tipo": "pregunta", "texto": "¿En qué te estás pareciendo a quien te crió, aunque jures que no?" },
   { "id": "familia-m03", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué tema nadie saca en las comidas porque se arma? ¿Por qué le sacan la vuelta?" },
   { "id": "familia-m04", "nivel": "medio", "tipo": "pregunta", "texto": "¿Cuándo dejaste de ver a tus papás como héroes y empezaste a verlos como personas normales?" },

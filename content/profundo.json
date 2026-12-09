@@ -12,7 +12,7 @@
 
   { "id": "profundo-m01", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué de ti malinterpreta la gente una y otra vez?" },
   { "id": "profundo-m02", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué miedo te ha decidido más cosas de las que te gusta admitir?" },
-  { "id": "profundo-m03", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué papel te toca siempre, el fuerte, el que cuida, el gracioso, y ya te cansó?" },
+  { "id": "profundo-m03", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué papel te toca cargar siempre con los demás y ya te tiene cansado?" },
   { "id": "profundo-m04", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué aprendiste de niño sobre mostrarte débil, y cómo te pesa hoy?" },
   { "id": "profundo-m05", "nivel": "medio", "tipo": "pregunta", "texto": "¿A quién no has podido perdonar por más que quieres? ¿Qué te detiene?" },
   { "id": "profundo-m06", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué parte de tu vida estás viviendo para otros y no para ti?" },
@@ -24,7 +24,7 @@
   { "id": "profundo-m12", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué necesitas oír hoy que nadie te ha dicho?" },
   { "id": "profundo-m13", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué parte de ti apagaste alguna vez nada más por encajar? ¿Volvió?" },
   { "id": "profundo-m14", "nivel": "medio", "tipo": "pregunta", "texto": "¿En qué te traicionas con tal de quedar bien con los demás?" },
-  { "id": "profundo-m15", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué te cuesta más que te vean: triste, enojado o necesitado? ¿Por qué ese?" },
+  { "id": "profundo-m15", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué sentimiento tuyo escondes para que nadie lo note? ¿De dónde viene eso?" },
   { "id": "profundo-m16", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué pérdida te cambió para siempre la forma de ver la vida?" },
 
   { "id": "profundo-p01", "nivel": "profundo", "tipo": "pregunta", "texto": "Si hoy fuera tu último día con la cabeza clara, ¿qué plática correrías a tener, y con quién?" },

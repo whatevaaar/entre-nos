@@ -42,7 +42,7 @@
   { "id": "amigos-p09", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué de tu infancia explica mejor cómo eres hoy? ¿Qué escena lo resume?" },
   { "id": "amigos-p10", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Cuándo te sentiste más orgulloso de ti, aunque nadie más se haya enterado?" },
   { "id": "amigos-p11", "nivel": "profundo", "tipo": "reto", "texto": "Escríbele ahorita a un amigo que no ves en meses y dile por qué lo extrañas. Léelo aquí antes de darle enviar." },
-  { "id": "amigos-p12", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué te cuesta más pedir: ayuda, perdón o compañía? ¿Cuándo lo necesitaste y te lo tragaste?" },
+  { "id": "amigos-p12", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué te cuesta un montón pedir? Cuéntame la última vez que lo necesitaste y te quedaste callado." },
   { "id": "amigos-p13", "nivel": "profundo", "tipo": "pregunta", "texto": "A quien tienes enfrente: dile qué te enseñó sobre ti su amistad." },
   { "id": "amigos-p14", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué hacías de más joven con ganas y sin pena que hoy ya casi no haces?" }
 ]

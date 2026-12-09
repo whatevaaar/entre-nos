@@ -39,7 +39,7 @@
   { "id": "citas-p05", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué hace que te sientas visto por alguien, de a de veras?" },
   { "id": "citas-p06", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué pérdida te enseñó algo que todavía usas hoy?" },
   { "id": "citas-p07", "nivel": "profundo", "tipo": "pregunta", "texto": "Cuando dices que andas 'conociendo gente', ¿qué buscas en realidad?" },
-  { "id": "citas-p08", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué te pasó que explica cómo quieres hoy?" },
+  { "id": "citas-p08", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué te pasó con alguien que todavía hoy cambia la forma en que te enamoras?" },
   { "id": "citas-p09", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué te gustaría que alguien entendiera de ti sin tener que explicárselo?" },
   { "id": "citas-p10", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué del futuro te emociona pero te da cosa decirlo en una primera cita?" }
 ]
