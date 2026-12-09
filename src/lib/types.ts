@@ -2,6 +2,12 @@ export type Nivel = "ligero" | "medio" | "profundo";
 
 export type TipoCarta = "pregunta" | "reto" | "eliges" | "todos";
 
+/** Cómo se juega un mazo. `ambos` = el jugador elige pareja o grupo al entrar. */
+export type Audiencia = "pareja" | "grupo" | "ambos";
+
+/** El modo efectivo elegido al jugar (nunca "ambos"). */
+export type Modo = "pareja" | "grupo";
+
 export interface Carta {
   id: string;
   nivel: Nivel;
@@ -9,6 +15,8 @@ export interface Carta {
   texto: string;
   /** Solo deck "picante": marca cartas explícitas 18+ (ocultas por defecto). */
   explicito?: boolean;
+  /** La carta solo funciona en este modo (p.ej. coros de grupo). Se oculta en el otro. */
+  solo?: Modo;
 }
 
 /** Formas decorativas retro, una por deck (estilo mid-century). */
@@ -36,6 +44,8 @@ export interface DeckMeta {
   colors: DeckColors;
   /** Forma decorativa del deck. */
   motivo: Motivo;
+  /** Cómo se juega: 2 personas, grupo, o configurable al entrar. */
+  audiencia: Audiencia;
   /** Marca de agua / inicial del reverso. */
   monograma: string;
   /** Deck 18+ (muestra aviso y toggle de cartas explícitas). */

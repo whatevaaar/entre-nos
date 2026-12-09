@@ -63,4 +63,23 @@ describe("integridad del contenido de las cartas", () => {
       }
     }
   });
+
+  it("cada deck declara una audiencia válida", () => {
+    for (const deck of DECKS) {
+      expect(["pareja", "grupo", "ambos"], deck.id).toContain(deck.audiencia);
+    }
+  });
+
+  it("el flag `solo` (si existe) es un modo válido y solo en decks configurables", () => {
+    for (const deck of DECKS) {
+      for (const carta of getCartas(deck.id)) {
+        if (carta.solo === undefined) continue;
+        expect(["pareja", "grupo"], `${carta.id} solo`).toContain(carta.solo);
+        // Marcar `solo` en un deck de audiencia fija no sirve de nada.
+        expect(deck.audiencia, `${carta.id} en deck no configurable`).toBe(
+          "ambos",
+        );
+      }
+    }
+  });
 });

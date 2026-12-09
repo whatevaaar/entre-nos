@@ -13,6 +13,7 @@ export const DECKS: DeckMeta[] = [
     descripcion:
       "Risas, nostalgia y esas historias que solo salen cuando hay confianza. De lo ligero a lo que de verdad importa.",
     monograma: "A",
+    audiencia: "ambos",
     motivo: "brindis",
     colors: {
       ui: "#E39A17", // ámbar
@@ -29,6 +30,7 @@ export const DECKS: DeckMeta[] = [
     descripcion:
       "Redescubran lo que creían saber del otro. Memoria, deseo y futuro para parejas que quieren seguir conociéndose.",
     monograma: "N",
+    audiencia: "pareja",
     motivo: "corazon",
     colors: {
       ui: "#B51E52", // vino-rosa (AA con uiInk)
@@ -45,6 +47,7 @@ export const DECKS: DeckMeta[] = [
     descripcion:
       "Curiosidad sin interrogatorio. Preguntas para saltarte el small talk y descubrir a quién tienes enfrente.",
     monograma: "P",
+    audiencia: "pareja",
     motivo: "chispa",
     colors: {
       ui: "#C13516", // coral quemado oscuro (AA con uiInk)
@@ -61,6 +64,7 @@ export const DECKS: DeckMeta[] = [
     descripcion:
       "La mesa, las anécdotas que se repiten y lo que nunca nos atrevemos a decir en ella. Para papás, hijos, hermanos y abuelos.",
     monograma: "F",
+    audiencia: "ambos",
     motivo: "casa",
     colors: {
       ui: "#5A7222", // verde olivo oscuro (AA con uiInk)
@@ -77,6 +81,7 @@ export const DECKS: DeckMeta[] = [
     descripcion:
       "Vulnerabilidad de verdad. Las preguntas que normalmente evitamos, con quien de verdad quieres acercarte.",
     monograma: "H",
+    audiencia: "ambos",
     motivo: "luna",
     colors: {
       ui: "#4F5FA8", // azul índigo
@@ -93,6 +98,7 @@ export const DECKS: DeckMeta[] = [
     descripcion:
       "Atrevido, incómodo y divertido. Deseo, secretos y retos. Trae un par de cartas explícitas para quien se anime.",
     monograma: "S",
+    audiencia: "ambos",
     adulto: true,
     motivo: "llama",
     colors: {

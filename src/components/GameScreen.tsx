@@ -8,7 +8,7 @@ import {
   useReducedMotion,
   type PanInfo,
 } from "framer-motion";
-import type { Carta, DeckMeta, Nivel } from "@/lib/types";
+import type { Carta, DeckMeta, Modo, Nivel } from "@/lib/types";
 import { ORDEN_NIVEL } from "@/lib/types";
 import { getCartas } from "@/lib/content";
 import { construirMazo } from "@/lib/shuffle";
@@ -29,8 +29,12 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
   const { vistas, marcarVista, hidratado: vHidratado } = useVistas(deck.id);
   const { esFavorita, alternar, hidratado: fHidratado } = useFavoritas();
 
-  // Barrera de entrada para mazos adultos: se entra a propósito, no de golpe.
-  const [mostrarIntro, setMostrarIntro] = useState(!!deck.adulto);
+  // Pantalla de entrada: para mazos +18 y/o configurables (pareja vs grupo).
+  const necesitaEntrada = !!deck.adulto || deck.audiencia === "ambos";
+  const [entrado, setEntrado] = useState(!necesitaEntrada);
+  const [modo, setModo] = useState<Modo>(
+    deck.audiencia === "ambos" ? "grupo" : deck.audiencia,
+  );
   const [incluirExplicitas, setIncluirExplicitas] = useState(false);
   const [mazo, setMazo] = useState<Carta[]>([]);
   const [indice, setIndice] = useState(0);
@@ -43,10 +47,11 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
   // Construye el mazo una vez hidratado el estado persistido.
   useEffect(() => {
     if (!vHidratado) return;
-    const base =
+    const base = (
       deck.adulto && !incluirExplicitas
         ? todas.filter((c) => !c.explicito)
-        : todas;
+        : todas
+    ).filter((c) => !c.solo || c.solo === modo);
     setMazo(construirMazo(base, new Set(vistas)));
     setIndice(0);
     setVolteada(false);
@@ -54,7 +59,7 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
     setAnunciados(new Set());
     // No dependemos de `vistas` para no rebarajar a media sesión.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [vHidratado, incluirExplicitas, deck.id]);
+  }, [vHidratado, incluirExplicitas, deck.id, modo]);
 
   const carta = mazo[indice];
   const total = mazo.length;
@@ -106,10 +111,11 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
   }
 
   function reiniciar() {
-    const base =
+    const base = (
       deck.adulto && !incluirExplicitas
         ? todas.filter((c) => !c.explicito)
-        : todas;
+        : todas
+    ).filter((c) => !c.solo || c.solo === modo);
     setMazo(construirMazo(base, new Set(vistas)));
     setIndice(0);
     setVolteada(false);
@@ -124,9 +130,17 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
 
   const progreso = total > 0 ? Math.min(indice, total) / total : 0;
 
-  // Barrera de entrada (18+).
-  if (mostrarIntro) {
-    return <IntroAdulto deck={deck} onEntrar={() => setMostrarIntro(false)} />;
+  // Pantalla de entrada (+18 y/o elegir pareja vs grupo).
+  if (!entrado) {
+    return (
+      <EntradaMazo
+        deck={deck}
+        onEntrar={(m) => {
+          setModo(m);
+          setEntrado(true);
+        }}
+      />
+    );
   }
 
   return (
@@ -395,14 +409,15 @@ function TransicionNivel({
   );
 }
 
-function IntroAdulto({
+function EntradaMazo({
   deck,
   onEntrar,
 }: {
   deck: DeckMeta;
-  onEntrar: () => void;
+  onEntrar: (m: Modo) => void;
 }) {
   const { papel, tinta, ui, uiInk, motivo } = deck.colors;
+  const esAmbos = deck.audiencia === "ambos";
   return (
     <main className="bg-fieltro flex min-h-[100dvh] flex-col px-5 pb-8 pt-5">
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col">
@@ -419,7 +434,7 @@ function IntroAdulto({
             {deck.nombre}
           </p>
           <span className="w-[52px] text-right font-display text-sm font-bold text-tinta/50">
-            +18
+            {deck.adulto ? "+18" : ""}
           </span>
         </div>
 
@@ -436,28 +451,66 @@ function IntroAdulto({
                 className="pointer-events-none absolute -right-10 -top-10 h-40 w-40"
                 style={{ opacity: 0.14 }}
               />
-              <span
-                className="relative z-10 rounded-full px-3 py-1 font-display text-xs font-black uppercase tracking-wider"
-                style={{ backgroundColor: ui, color: uiInk }}
+              {deck.adulto && (
+                <span
+                  className="relative z-10 rounded-full px-3 py-1 font-display text-xs font-black uppercase tracking-wider"
+                  style={{ backgroundColor: ui, color: uiInk }}
+                >
+                  Solo +18
+                </span>
+              )}
+              <h1
+                className={`relative z-10 font-display text-3xl font-black ${deck.adulto ? "mt-4" : ""}`}
               >
-                Solo +18
-              </span>
-              <h1 className="relative z-10 mt-4 font-display text-3xl font-black">
                 {deck.nombre}
               </h1>
-              <p className="relative z-10 mx-auto mt-3 max-w-[16rem] text-balance font-sans text-sm leading-relaxed">
-                Sube de tono poco a poco: empieza ligero y se va poniendo
-                atrevido. Las cartas explícitas vienen ocultas tras un
-                interruptor y solo salen si ustedes quieren.
-              </p>
-              <button
-                type="button"
-                onClick={onEntrar}
-                className="relative z-10 mt-7 rounded-full px-10 py-3 font-display text-lg font-extrabold transition-transform active:scale-95"
-                style={{ backgroundColor: ui, color: uiInk }}
-              >
-                Entrar
-              </button>
+              {deck.adulto && (
+                <p className="relative z-10 mx-auto mt-3 max-w-[16rem] text-balance font-sans text-sm leading-relaxed">
+                  Sube de tono poco a poco: empieza ligero y se va poniendo
+                  atrevido. Las cartas explícitas vienen ocultas tras un
+                  interruptor y solo salen si ustedes quieren.
+                </p>
+              )}
+
+              {esAmbos ? (
+                <>
+                  <p
+                    className="relative z-10 mt-6 font-display text-sm font-bold uppercase tracking-[0.12em]"
+                    style={{ opacity: 0.65 }}
+                  >
+                    ¿Cómo están jugando?
+                  </p>
+                  <div className="relative z-10 mt-3 flex gap-3">
+                    <button
+                      type="button"
+                      onClick={() => onEntrar("pareja")}
+                      className="rounded-full px-6 py-3 font-display text-base font-extrabold transition-transform active:scale-95"
+                      style={{ backgroundColor: tinta, color: papel }}
+                    >
+                      En pareja
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onEntrar("grupo")}
+                      className="rounded-full px-6 py-3 font-display text-base font-extrabold transition-transform active:scale-95"
+                      style={{ backgroundColor: tinta, color: papel }}
+                    >
+                      En grupo
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onEntrar(deck.audiencia === "pareja" ? "pareja" : "grupo")
+                  }
+                  className="relative z-10 mt-7 rounded-full px-10 py-3 font-display text-lg font-extrabold transition-transform active:scale-95"
+                  style={{ backgroundColor: ui, color: uiInk }}
+                >
+                  Entrar
+                </button>
+              )}
             </div>
           </div>
           <Link
