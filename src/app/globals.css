@@ -4,6 +4,16 @@
 
 :root {
   color-scheme: light;
+  --c-crema: 244 236 218; /* #F4ECDA fondo app */
+  --c-tinta: 42 35 32; /* #2A2320 texto */
+}
+
+/* Modo oscuro (se juega de noche): invierte fondo y texto; las cartas de
+   color no se tocan (usan hex propio del deck). */
+html.tema-oscuro {
+  color-scheme: dark;
+  --c-crema: 24 20 24; /* carbón cálido */
+  --c-tinta: 242 236 226; /* casi blanco cálido */
 }
 
 html,
@@ -12,17 +22,17 @@ body {
 }
 
 body {
-  background-color: #f4ecda; /* crema cálido */
-  color: #2a2320; /* tinta */
+  background-color: rgb(var(--c-crema));
+  color: rgb(var(--c-tinta));
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overscroll-behavior-y: none;
 }
 
-/* Fondo claro con grano sutil tipo papel/cartulina retro */
+/* Fondo con grano sutil tipo papel/cartulina retro */
 .bg-fieltro {
   position: relative;
-  background-color: #f4ecda;
+  background-color: rgb(var(--c-crema));
   background-image:
     radial-gradient(
       130% 80% at 50% -10%,
@@ -30,6 +40,16 @@ body {
       transparent 60%
     ),
     radial-gradient(120% 120% at 50% 120%, rgba(0, 0, 0, 0.04), transparent 60%);
+}
+/* En oscuro, el highlight blanco se apaga y el viñeteado se profundiza. */
+html.tema-oscuro .bg-fieltro {
+  background-image:
+    radial-gradient(
+      130% 80% at 50% -10%,
+      rgba(255, 255, 255, 0.06),
+      transparent 60%
+    ),
+    radial-gradient(120% 120% at 50% 120%, rgba(0, 0, 0, 0.5), transparent 60%);
 }
 .bg-fieltro::before {
   content: "";
@@ -52,9 +72,10 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
-/* Utilidades 3D para el volteo de carta */
+/* Utilidades 3D para el volteo de carta. Perspectiva más cerrada (~1100px)
+   da más profundidad al giro y al canto (menos "flip plano de imagen"). */
 .perspective {
-  perspective: 1600px;
+  perspective: 1100px;
 }
 .preserve-3d {
   transform-style: preserve-3d;
@@ -78,7 +99,7 @@ body {
 
 /* Foco visible y accesible */
 :focus-visible {
-  outline: 2px solid #2a2320;
+  outline: 2px solid rgb(var(--c-tinta));
   outline-offset: 3px;
   border-radius: 4px;
 }

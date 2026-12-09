@@ -3,11 +3,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  AnimatePresence,
+  animate,
   motion,
+  useMotionValue,
   useReducedMotion,
+  useTransform,
   type PanInfo,
-  type Variants,
 } from "framer-motion";
 import type { Carta, DeckMeta, Modo, Nivel } from "@/lib/types";
 import { ORDEN_NIVEL } from "@/lib/types";
@@ -20,68 +21,46 @@ import { compartirCarta } from "@/lib/compartir";
 import Carta3D from "./Carta3D";
 import Motivo from "./Motivo";
 import CervezaButton from "./CervezaButton";
+import ThemeToggle from "./ThemeToggle";
 
 const BISEL =
   "inset 0 1.5px 0 rgba(255,255,255,0.35), inset 0 -16px 30px rgba(0,0,0,0.07)";
 
-// --- Animación de la carta (ver nota de diseño en el PR) --------------------
-// Springs subamortiguados (ζ≈0.66–0.69): arranque lento, aceleración y un
-// pequeño asentamiento. Duración percibida ~500–650 ms (dentro de 450–700).
+// --- Animación de la carta (estilo "swipe de baraja") -----------------------
+// La carta ENTRANTE sube suave desde la pila (spring con un leve asentamiento).
 const SPRING_ENTRA = {
   type: "spring",
-  stiffness: 170,
-  damping: 18,
-  mass: 1.1,
+  stiffness: 320,
+  damping: 30,
+  mass: 0.9,
 } as const;
+// SALIDA: la carta ya la llevas en la mano (drag). Al soltar, continúa con la
+// inercia del gesto hasta salir de cuadro — suave, con peso, no "disparada".
 const SPRING_SALE = {
   type: "spring",
-  stiffness: 150,
-  damping: 19,
-  mass: 1.25,
+  stiffness: 90,
+  damping: 20,
+  mass: 1,
 } as const;
-
-// La carta entrante (siguiente) sube sutil desde abajo y asienta; la saliente
-// vuela en diagonal según la dirección del gesto, rota y se encoge (se "levanta
-// de la mesa"). `custom` = dirección: -1 avanzar (sale a la izq), +1 retroceder.
-const varianteCarta: Variants = {
-  entra: { opacity: 0, scale: 0.94, y: 22, x: 0, rotate: 0 },
-  centro: {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    x: 0,
-    rotate: 0,
-    transition: SPRING_ENTRA,
-  },
-  sale: (dir: number) => ({
-    opacity: 0,
-    x: dir * 480,
-    y: 56,
-    rotate: dir * 13,
-    scale: 0.84,
-    transition: SPRING_SALE,
-  }),
-};
-
-// Sombra ligada a la "altura": al salir, la carta se levanta → sombra más
-// grande y difusa (escala arriba) y un poco más tenue. Solo transform/opacity.
-const varianteSombra: Variants = {
-  entra: { opacity: 0.12, scale: 0.9 },
-  centro: { opacity: 0.34, scale: 1, transition: SPRING_ENTRA },
-  sale: { opacity: 0.2, scale: 1.3, transition: SPRING_SALE },
-};
-
-// prefers-reduced-motion: sin desplazamientos ni rotación, solo opacidad corta.
-const varianteCartaReduce: Variants = {
-  entra: { opacity: 0 },
-  centro: { opacity: 1, transition: { duration: 0.12 } },
-  sale: { opacity: 0, transition: { duration: 0.12 } },
-};
+// Regreso al centro cuando el swipe no alcanzó el umbral.
+const SPRING_SNAP = {
+  type: "spring",
+  stiffness: 520,
+  damping: 34,
+  mass: 0.8,
+} as const;
+// Umbral de desplazamiento (px) para que la carta "se vaya" al soltar.
+const UMBRAL_SWIPE = 90;
 
 export default function GameScreen({ deck }: { deck: DeckMeta }) {
   const reduce = useReducedMotion();
   const todas = useMemo(() => getCartas(deck.id), [deck.id]);
-  const { vistas, marcarVista, hidratado: vHidratado } = useVistas(deck.id);
+  const {
+    vistas,
+    marcarVista,
+    reiniciar: reiniciarVistas,
+    hidratado: vHidratado,
+  } = useVistas(deck.id);
   const { esFavorita, alternar, hidratado: fHidratado } = useFavoritas();
   const { incluirRetos, setIncluirRetos, hidratado: rHidratado } = useRetos();
   // ¿Este deck tiene retos? Solo entonces mostramos su toggle.
@@ -100,7 +79,13 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
   const [mazo, setMazo] = useState<Carta[]>([]);
   const [indice, setIndice] = useState(0);
   const [volteada, setVolteada] = useState(false);
-  const [salida, setSalida] = useState(-1);
+  const [saliendo, setSaliendo] = useState(false);
+  // La carta sigue el dedo (x) y rota un poco según cuánto la jalas, como un
+  // naipe que sostienes de una esquina. La sombra se abre al levantarla.
+  const x = useMotionValue(0);
+  const rotate = useTransform(x, [-320, 0, 320], [-16, 0, 16]);
+  const sombraOpacidad = useTransform(x, [-220, 0, 220], [0.5, 0.28, 0.5]);
+  const sombraEscala = useTransform(x, [-220, 0, 220], [1.18, 1, 1.18]);
   // Transición entre niveles: avisa antes de ir más hondo (una vez por nivel).
   const [anuncio, setAnuncio] = useState<Nivel | null>(null);
   const [anunciados, setAnunciados] = useState<Set<Nivel>>(new Set());
@@ -167,7 +152,7 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
   const termino = listo && total > 0 && indice >= total;
 
   function voltear() {
-    if (!carta) return;
+    if (!carta || saliendo) return;
     setVolteada((v) => {
       const nueva = !v;
       if (nueva) {
@@ -178,7 +163,8 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
     });
   }
 
-  function avanzar() {
+  // Cambios de índice (sin animación de salida; eso lo hace `salir`).
+  function pasarSiguiente() {
     if (!carta) return;
     const prox = mazo[indice + 1];
     // Si la próxima carta sube de nivel y aún no avisamos ese nivel, pausa.
@@ -190,17 +176,51 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
       setAnuncio(prox.nivel);
       setAnunciados((s) => new Set(s).add(prox.nivel));
     }
-    setSalida(-1);
     setVolteada(false);
     setIndice((i) => i + 1);
-    vibrar(8);
   }
 
-  function retroceder() {
+  function pasarAnterior() {
     if (indice === 0) return;
-    setSalida(1);
     setVolteada(false);
     setIndice((i) => i - 1);
+  }
+
+  // Saca la carta de cuadro continuando la inercia del gesto y luego cambia de
+  // carta. dir: -1 siguiente (sale a la izq), +1 anterior. Con reduced motion
+  // se salta la animación.
+  function salir(dir: -1 | 1, velocidad = 0) {
+    if (saliendo || !carta) return;
+    if (dir > 0 && indice === 0) {
+      animate(x, 0, SPRING_SNAP);
+      return;
+    }
+    vibrar(8);
+    if (reduce) {
+      x.set(0);
+      if (dir < 0) pasarSiguiente();
+      else pasarAnterior();
+      return;
+    }
+    setSaliendo(true);
+    const ancho = typeof window !== "undefined" ? window.innerWidth : 420;
+    animate(x, dir * (ancho + 140), {
+      ...SPRING_SALE,
+      velocity: velocidad,
+    }).then(() => {
+      x.set(0);
+      setSaliendo(false);
+      if (dir < 0) pasarSiguiente();
+      else pasarAnterior();
+    });
+  }
+
+  function onDragEnd(_: unknown, info: PanInfo) {
+    const dx = info.offset.x;
+    const vx = info.velocity.x;
+    if (dx < -UMBRAL_SWIPE || vx < -600) salir(-1, vx);
+    else if (dx > UMBRAL_SWIPE || vx > 600) salir(1, vx);
+    else animate(x, 0, SPRING_SNAP);
   }
 
   async function compartir() {
@@ -224,9 +244,16 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
     setAnunciados(new Set());
   }
 
-  function onPanEnd(_: unknown, info: PanInfo) {
-    if (info.offset.x < -90 || info.velocity.x < -500) avanzar();
-    else if (info.offset.x > 90) retroceder();
+  // Borra el progreso de este mazo (lo visto) y vuelve a empezar de cero.
+  function empezarDeCero() {
+    reiniciarVistas();
+    setMazo(
+      construirMazo(calcularBase(incluirExplicitas, incluirRetos), new Set()),
+    );
+    setIndice(0);
+    setVolteada(false);
+    setAnuncio(null);
+    setAnunciados(new Set());
   }
 
   const progreso = total > 0 ? Math.min(indice, total) / total : 0;
@@ -262,7 +289,8 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
           <p className="flex-1 truncate text-center font-display text-base font-extrabold leading-none text-tinta">
             {deck.nombre}
           </p>
-          <div className="flex min-w-[52px] items-center justify-end gap-2">
+          <div className="flex min-w-[52px] items-center justify-end gap-1">
+            <ThemeToggle className="-mr-1" />
             {/* Compartir: espacio reservado siempre; solo cambia opacidad para
                 no mover el contador (sin layout shift). */}
             {(() => {
@@ -274,7 +302,7 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
                   aria-label="Compartir esta carta como imagen"
                   aria-hidden={!mostrar}
                   tabIndex={mostrar ? 0 : -1}
-                  className="flex h-8 w-8 items-center justify-center rounded-full text-tinta/50 transition-opacity hover:text-tinta"
+                  className="flex h-11 w-11 items-center justify-center rounded-full text-tinta/50 transition-opacity hover:text-tinta"
                   style={{
                     opacity: mostrar ? 1 : 0,
                     pointerEvents: mostrar ? "auto" : "none",
@@ -314,7 +342,11 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
         {/* Zona de carta */}
         <div className="perspective relative flex flex-1 items-center justify-center py-5">
           {listo && !anuncio && termino ? (
-            <FinDeMazo deck={deck} onReiniciar={reiniciar} />
+            <FinDeMazo
+              deck={deck}
+              onReiniciar={reiniciar}
+              onEmpezarDeCero={empezarDeCero}
+            />
           ) : (
             // Stage de tamaño fijo: SIEMPRE presente mientras se juega, para
             // reservar el espacio y evitar layout shift al voltear/saltar.
@@ -332,37 +364,76 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
               )}
 
               {listo && !anuncio && !termino && carta && (
-                // La carta que sale y la que entra se ENCIMAN (cada una absolute
-                // inset-0) en vez de apilarse: el centrado no se rompe y no hay
-                // reflow. `custom={salida}` da la dirección del gesto a la salida.
-                <AnimatePresence initial={false} custom={salida}>
+                <>
+                  {/* Mazo debajo: 2 cartas estáticas que asoman para que lea como
+                      una pila física y no una carta suelta. No se animan. */}
+                  {!reduce && (
+                    <>
+                      <div
+                        aria-hidden
+                        className="absolute inset-0 rounded-carta"
+                        style={{
+                          backgroundColor: deck.colors.papel,
+                          filter: "brightness(0.9)",
+                          transform: "translateY(15px) scale(0.955)",
+                          boxShadow: "0 12px 22px -14px rgba(0,0,0,0.55)",
+                        }}
+                      />
+                      <div
+                        aria-hidden
+                        className="absolute inset-0 rounded-carta"
+                        style={{
+                          backgroundColor: deck.colors.papel,
+                          filter: "brightness(0.96)",
+                          transform: "translateY(7px) scale(0.978)",
+                        }}
+                      />
+                    </>
+                  )}
+
+                  {/* Carta activa: sigue el dedo (drag en x), rota según cuánto
+                      la jalas y, al soltar, se va con inercia o regresa. Al
+                      cambiar `carta.id` la nueva monta y sube desde la pila. */}
                   <motion.div
                     key={carta.id}
-                    className="absolute inset-0"
-                    custom={salida}
-                    onPanEnd={reduce ? undefined : onPanEnd}
-                    variants={reduce ? varianteCartaReduce : varianteCarta}
-                    initial="entra"
-                    animate="centro"
-                    exit="sale"
+                    className="absolute inset-0 touch-pan-y"
+                    style={reduce ? undefined : { x, rotate }}
+                    drag={reduce || saliendo ? false : "x"}
+                    dragDirectionLock
+                    dragElastic={0.9}
+                    dragConstraints={{ left: 0, right: 0 }}
+                    onDragEnd={onDragEnd}
+                    initial={
+                      reduce ? false : { opacity: 0, scale: 0.94, y: 22 }
+                    }
+                    animate={{
+                      opacity: 1,
+                      scale: 1,
+                      y: 0,
+                      transition: reduce ? { duration: 0.12 } : SPRING_ENTRA,
+                    }}
                   >
-                    {/* Sombra ligada a la altura (solo transform/opacity) */}
+                    {/* Sombra que se abre cuando levantas la carta (solo
+                        transform/opacity). */}
                     {!reduce && (
                       <motion.div
                         aria-hidden
-                        variants={varianteSombra}
-                        className="absolute inset-x-6 bottom-3 top-10 rounded-carta bg-black/70 blur-2xl"
-                        style={{ zIndex: -1 }}
+                        className="absolute inset-x-7 bottom-2 top-12 rounded-carta bg-black/60 blur-2xl"
+                        style={{
+                          zIndex: -1,
+                          opacity: sombraOpacidad,
+                          scale: sombraEscala,
+                        }}
                       />
                     )}
                     <Carta3D
                       carta={carta}
                       deck={deck}
                       volteada={volteada}
-                      onVoltear={volteada ? avanzar : voltear}
+                      onVoltear={volteada ? () => salir(-1) : voltear}
                     />
                   </motion.div>
-                </AnimatePresence>
+                </>
               )}
             </div>
           )}
@@ -405,7 +476,7 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
               {/* Acción principal: revelar o avanzar */}
               <button
                 type="button"
-                onClick={volteada ? avanzar : voltear}
+                onClick={volteada ? () => salir(-1) : voltear}
                 className="flex h-14 flex-1 items-center justify-center rounded-full font-display text-base font-extrabold transition-transform active:scale-95"
                 style={{
                   backgroundColor: deck.colors.ui,
@@ -416,11 +487,19 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
               </button>
             </div>
 
-            {/* Saltar: SIEMPRE visible, misma posición (carta oculta o volteada). */}
+            {/* Saltar: solo tiene sentido antes de revelar. Al voltear, "Siguiente"
+                ya avanza, así que lo ocultamos para no duplicar — pero su espacio
+                queda reservado (no hay layout shift, misma posición). */}
             <button
               type="button"
-              onClick={avanzar}
+              onClick={() => salir(-1)}
+              aria-hidden={volteada}
+              tabIndex={volteada ? -1 : 0}
               className="mx-auto mt-3 flex h-11 items-center justify-center rounded-full border border-black/15 px-6 font-sans text-sm font-semibold text-tinta/60 transition-colors hover:border-black/30 hover:text-tinta"
+              style={{
+                opacity: volteada ? 0 : 1,
+                pointerEvents: volteada ? "none" : "auto",
+              }}
             >
               Saltar esta carta
             </button>
@@ -671,9 +750,11 @@ function EntradaMazo({
 function FinDeMazo({
   deck,
   onReiniciar,
+  onEmpezarDeCero,
 }: {
   deck: DeckMeta;
   onReiniciar: () => void;
+  onEmpezarDeCero: () => void;
 }) {
   return (
     <motion.div
@@ -703,6 +784,13 @@ function FinDeMazo({
         >
           Elegir otro mazo
         </Link>
+        <button
+          type="button"
+          onClick={onEmpezarDeCero}
+          className="mt-1 font-sans text-xs text-tinta/45 underline-offset-4 hover:text-tinta/70 hover:underline"
+        >
+          Borrar lo visto y empezar de cero
+        </button>
       </div>
 
       {/* Embudo al café: en el pico emocional, después de jugar */}

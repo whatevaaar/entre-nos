@@ -66,6 +66,25 @@ export function useVistas(deckId: string) {
   return { vistas: valor, marcarVista, reiniciar, hidratado } as const;
 }
 
+export type Tema = "claro" | "oscuro";
+
+/** Tema de la app (claro por defecto). Se recuerda entre sesiones. */
+export function useTema() {
+  const { valor, set, hidratado } = usePersistente<Tema>("tema", "claro");
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    document.documentElement.classList.toggle(
+      "tema-oscuro",
+      valor === "oscuro",
+    );
+  }, [valor]);
+  const alternar = useCallback(
+    () => set((prev) => (prev === "oscuro" ? "claro" : "oscuro")),
+    [set],
+  );
+  return { tema: valor, alternar, hidratado } as const;
+}
+
 /**
  * Preferencia global: incluir cartas de tipo "reto" en los mazos.
  * Encendida por defecto (el diseño original ya mezclaba retos). Se recuerda

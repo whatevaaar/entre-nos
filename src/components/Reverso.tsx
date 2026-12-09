@@ -26,39 +26,36 @@ export default function Reverso({
       }}
       aria-hidden
     >
-      {/* patrón tileado del símbolo, muy sutil, llena el vacío */}
-      <div
-        className="absolute inset-0 grid grid-cols-4 content-center justify-items-center gap-y-5 p-4 opacity-[0.07]"
-        aria-hidden
-      >
-        {Array.from({ length: 20 }).map((_, i) => (
-          <Motivo
-            key={i}
-            tipo={deck.motivo}
-            color={motivo}
-            className="h-7 w-7"
-          />
-        ))}
-      </div>
+      {/* Watermarks grandes del símbolo, sangrando desde esquinas opuestas:
+          dan textura sin patrón repetido que se recorte feo. Escalan con la
+          carta (medidas en %) para servir también en la miniatura del home. */}
+      <Motivo
+        tipo={deck.motivo}
+        color={motivo}
+        className="pointer-events-none absolute -left-[14%] -top-[10%] h-[52%] w-[52%] -rotate-12"
+        style={{ opacity: 0.08 }}
+      />
+      <Motivo
+        tipo={deck.motivo}
+        color={motivo}
+        className="pointer-events-none absolute -bottom-[10%] -right-[14%] h-[52%] w-[52%] rotate-12"
+        style={{ opacity: 0.08 }}
+      />
 
       {/* marco interior fino */}
       <div
-        className="absolute inset-[13px] rounded-[16px] border-[2px]"
-        style={{ borderColor: motivo, opacity: 0.3 }}
+        className="absolute inset-[7%] rounded-[16px] border-[2px]"
+        style={{ borderColor: motivo, opacity: 0.28 }}
       />
 
-      {/* ícono temático centrado, sobre un disco de papel para que resalte */}
+      {/* ícono temático centrado (sin disco: no corta el fondo) */}
       <div className="absolute inset-0 flex items-center justify-center">
-        <div
-          className="flex aspect-square w-[58%] items-center justify-center rounded-full"
-          style={{ backgroundColor: papel, boxShadow: `0 0 0 6px ${papel}` }}
-        >
-          <Motivo
-            tipo={deck.motivo}
-            color={motivo}
-            className="h-[62%] w-[62%]"
-          />
-        </div>
+        <Motivo
+          tipo={deck.motivo}
+          color={motivo}
+          className="h-[32%] w-[32%]"
+          style={{ opacity: 0.92 }}
+        />
       </div>
     </div>
   );

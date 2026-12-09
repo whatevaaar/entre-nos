@@ -34,15 +34,27 @@ export default function Carta3D({
       }
       className="perspective relative block h-full w-full cursor-pointer rounded-carta focus:outline-none"
     >
-      {/* canto: el grosor del naipe, asoma abajo y proyecta la sombra */}
+      {/* grosor del naipe: dos cantos en el tono del propio papel (oscurecidos),
+          no en negro, para que lea como canto de cartulina y no como sombra dura.
+          El de abajo proyecta la sombra realista. */}
       <div
         aria-hidden
         className="absolute inset-0 rounded-carta"
         style={{
-          backgroundColor: deck.colors.tinta,
-          transform: "translateY(5px)",
+          backgroundColor: deck.colors.papel,
+          filter: "brightness(0.78)",
+          transform: "translateY(6px)",
           boxShadow:
             "0 2px 2px rgba(0,0,0,0.3), 0 14px 26px -12px rgba(0,0,0,0.55), 0 30px 46px -24px rgba(0,0,0,0.5)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 rounded-carta"
+        style={{
+          backgroundColor: deck.colors.papel,
+          filter: "brightness(0.9)",
+          transform: "translateY(3px)",
         }}
       />
       <motion.div
@@ -52,7 +64,9 @@ export default function Carta3D({
         transition={
           reduce
             ? { duration: 0 }
-            : { type: "spring", stiffness: 260, damping: 26, mass: 0.9 }
+            : // Blando y con inercia (~550 ms): arranca lento, acelera y asienta,
+              // para que el volteo se sienta como cartón girando, no un toggle.
+              { type: "spring", stiffness: 120, damping: 14, mass: 1.3 }
         }
       >
         {/* frente (pregunta) */}

@@ -11,6 +11,7 @@ import type { DeckMeta } from "@/lib/types";
 import Reverso from "./Reverso";
 import MazoApilado from "./MazoApilado";
 import CervezaButton from "./CervezaButton";
+import ThemeToggle from "./ThemeToggle";
 
 export default function DeckChooser() {
   const router = useRouter();
@@ -30,6 +31,19 @@ export default function DeckChooser() {
   return (
     <main className="bg-fieltro min-h-[100dvh] px-5 pb-16 pt-12">
       <div className="mx-auto w-full max-w-md">
+        <div className="mb-2 flex items-center justify-between">
+          <Link
+            href="/favoritas"
+            aria-label="Ver mis cartas favoritas"
+            className="flex h-11 items-center gap-1.5 rounded-full pr-3 font-sans text-sm text-tinta/60 transition-colors hover:text-tinta"
+          >
+            <span className="flex h-11 w-11 items-center justify-center text-lg">
+              ♥
+            </span>
+            Favoritas
+          </Link>
+          <ThemeToggle />
+        </div>
         <header className="mb-9 text-center">
           <h1 className="font-display text-[3.4rem] font-black leading-none tracking-tight text-tinta">
             Entre Nos

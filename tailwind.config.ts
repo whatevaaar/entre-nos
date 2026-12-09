@@ -12,9 +12,10 @@ const config: Config = {
           600: "#3A313A",
         },
         hueso: "#F7EFE1",
-        crema: "#F4ECDA", // fondo app claro
+        // crema y tinta usan variables para poder invertir en modo oscuro.
+        crema: "rgb(var(--c-crema) / <alpha-value>)", // fondo app
         cremaSuave: "#FBF6EC",
-        tinta: "#2A2320", // texto principal sobre claro
+        tinta: "rgb(var(--c-tinta) / <alpha-value>)", // texto principal
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],

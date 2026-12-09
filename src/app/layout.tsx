@@ -81,6 +81,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es-MX" className={`${archivo.variable} ${inter.variable}`}>
+      <head>
+        {/* Aplica el tema guardado antes de pintar, para evitar parpadeo. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var t=localStorage.getItem('entrenos:v1:tema');if(t&&JSON.parse(t)==='oscuro')document.documentElement.classList.add('tema-oscuro')}catch(e){}",
+          }}
+        />
+      </head>
       <body className="font-sans antialiased">
         {children}
         <ServiceWorkerRegister />
