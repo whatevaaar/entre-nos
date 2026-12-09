@@ -44,6 +44,52 @@ que un bot te está dando instrucciones de cómo responder, está mal escrita.
 - **Arranques variados.** "Confiesa:", "A ver:", "Sin mentir:", "Va:" dan
   complicidad — pero si los usas en cada carta se vuelven un tic nuevo. Rota.
 
+## Que suene COTIDIANO, no "writerly"
+
+El tic más grande que queda: cartas que suenan **escritas bonito** en vez de
+**dichas en una peda**. Hay que bajarle lo literario y subirle lo hablado.
+
+- **Prueba de fuego:** léela en voz alta. Si no se la dirías así, tal cual, a un
+  amigo en una reunión, reescríbela. Debe sonar a plática, no a frase de taza.
+- **Verbo coloquial, no formal:** _te cae, te prende, te saca de onda, se te
+  sube, te clavas, te vale, le atoras, hiciste tu luchita, te quedaste picado,
+  ni al caso, se te chispoteó._ En vez de "te ilusiona" → "te emociona / se te
+  antoja / te laten las ganas".
+- **Conectores de habla:** _¿no?, pos, la neta, equis, de la nada, al final,
+  ahí la llevas, o sea._ Úsalos para que respire como conversación.
+- **Frases cortas.** Si la carta tiene una subordinada elegante, pártela o
+  recórtala. Menos comas de adorno.
+- **Fuera lo "de Instagram de superación":** _evoca, anhelo, te define, abraza,
+  la mejor versión de ti, honrar._ Si ya lo viste en un reel motivacional, va
+  fuera.
+- **Pero igual: NO caricatura.** 1–2 marcas mexicanas por carta como mucho; lo
+  que debe sonar hablado es el **armazón** de la frase, no un disfraz de slang.
+
+Ejemplos del giro:
+
+- ❌ "¿Qué parte de ti tarda en aparecer cuando apenas conoces a alguien?"
+  ✅ "¿Qué lado tuyo tarda en salir cuando apenas estás conociendo a alguien?"
+- ❌ "¿Qué historia tuya explica por qué amas de la forma en que amas?"
+  ✅ "¿Qué te pasó que explica cómo quieres hoy?"
+- ❌ "¿Qué parte de tu futuro te ilusiona tanto que hasta te da cosa contarla?"
+  ✅ "¿Qué del futuro te emociona pero te da cosa decirlo en voz alta?"
+
+## Audiencia: pareja, grupo o ambos
+
+Cada mazo declara una **audiencia** (en `src/data/decks.ts`):
+
+- **`pareja`** (se juega entre 2): _Nosotros_ y _Primera Cita_. Escribe de tú a
+  tú, "tú y yo", nada de "la mesa".
+- **`ambos`** (configurable 2 o grupo): _Entre Amigos, En Familia, Honesto, Sin
+  Filtro_. Aquí escribe **NEUTRAL**: que la carta funcione igual con 2 que con
+  varios. Evita "de la mesa" / "a quién de la mesa"; prefiere **"quien tienes
+  enfrente", "quien juega contigo", "la otra persona"**, o algo que no asuma
+  número.
+- Una carta que **solo funciona con 3+** (coros "todos a la vez digan…", "elige
+  a alguien de la mesa" eligiendo entre varios) se marca con el campo
+  **`"solo": "grupo"`** y la app la esconde en modo pareja. Úsalo lo mínimo;
+  mejor reescribir neutral que marcar.
+
 ## Cómo flexiona por mazo (misma persona, distinto momento)
 
 | Mazo             | La complicidad se vuelve…                         |
