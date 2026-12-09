@@ -7,7 +7,7 @@
   { "id": "citas-l06", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Qué plan hiciste tú solo que al final te latió más de lo que creías?" },
   { "id": "citas-l07", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Qué sabes hacer, bien raro, que nunca pondrías en un currículum?" },
   { "id": "citas-l08", "nivel": "ligero", "tipo": "reto", "texto": "Enséñame la última canción que oíste, sin maquillar. ¿Por qué esa?" },
-  { "id": "citas-l09", "nivel": "ligero", "tipo": "pregunta", "texto": "¿A qué lugar vuelves siempre que quieres sentirte en casa?" },
+  { "id": "citas-l09", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Cuál es el lugar al que vuelves cuando andas de la fregada y necesitas sentirte en casa?" },
   { "id": "citas-l10", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Qué cosa de tu familia creías normal hasta que viste la cara de la gente al contarla?" },
   { "id": "citas-l11", "nivel": "ligero", "tipo": "pregunta", "texto": "¿En qué gastas sin que te remuerda nada, y en qué sí te duele?" },
   { "id": "citas-l12", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Qué te sacó tremenda carcajada esta semana que tuviste que contárselo a alguien?" },
@@ -28,7 +28,7 @@
   { "id": "citas-m10", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué te da cosa que alguien note de ti demasiado pronto?" },
   { "id": "citas-m11", "nivel": "medio", "tipo": "reto", "texto": "Dime qué pensaste de mí apenas me viste llegar. Te dejo corregirlo al final de la noche." },
   { "id": "citas-m12", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué de tu trabajo te enorgullece aunque suene aburrido contarlo?" },
-  { "id": "citas-m13", "nivel": "medio", "tipo": "pregunta", "texto": "¿Cuándo te sientes más solo aunque estés rodeado de gente?" },
+  { "id": "citas-m13", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué es lo que más te cansa de andar conociendo gente nueva?" },
   { "id": "citas-m14", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué estás evitando hacer que en el fondo ya sabes que quieres?" },
   { "id": "citas-m15", "nivel": "medio", "tipo": "eliges", "texto": "¿Qué pregunta te mueres por que te haga ahorita? Dímela y te la hago." },
 

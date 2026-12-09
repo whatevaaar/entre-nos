@@ -1,6 +1,6 @@
 [
   { "id": "profundo-l01", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Qué hiciste esta semana que te dejó contento y no le contaste a nadie?" },
-  { "id": "profundo-l02", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Qué rato de tu día cuidas como si fuera tuyo y de nadie más?" },
+  { "id": "profundo-l02", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Qué momento del día no dejas que nadie te quite? ¿Qué haces ahí?" },
   { "id": "profundo-l03", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Qué todavía te emociona igual que cuando eras niño?" },
   { "id": "profundo-l04", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Cuándo fue la última vez que sentiste paz de a de veras? ¿Dónde andabas?" },
   { "id": "profundo-l05", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Qué tienes hoy que hace un año no tenías y ahora agradeces?" },
@@ -15,7 +15,7 @@
   { "id": "profundo-m03", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué papel te toca cargar siempre con los demás y ya te tiene cansado?" },
   { "id": "profundo-m04", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué aprendiste de niño sobre mostrarte débil, y cómo te pesa hoy?" },
   { "id": "profundo-m05", "nivel": "medio", "tipo": "pregunta", "texto": "¿A quién no has podido perdonar por más que quieres? ¿Qué te detiene?" },
-  { "id": "profundo-m06", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué parte de tu vida estás viviendo para otros y no para ti?" },
+  { "id": "profundo-m06", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué estás haciendo ahorita más por quedar bien con alguien que porque tú quieras?" },
   { "id": "profundo-m07", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué te da pena admitir que quieres, aunque lo quieras con todo?" },
   { "id": "profundo-m08", "nivel": "medio", "tipo": "pregunta", "texto": "¿Cuándo fue la última vez que pediste ayuda en serio? ¿Por qué te costó tanto?" },
   { "id": "profundo-m09", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué mentira te repetiste tanto que casi te la creíste? ¿Cuándo se te cayó?" },
@@ -23,7 +23,7 @@
   { "id": "profundo-m11", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué de tu pasado todavía te duele, aunque por fuera jures que ya lo superaste?" },
   { "id": "profundo-m12", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué necesitas oír hoy que nadie te ha dicho?" },
   { "id": "profundo-m13", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué parte de ti apagaste alguna vez nada más por encajar? ¿Volvió?" },
-  { "id": "profundo-m14", "nivel": "medio", "tipo": "pregunta", "texto": "¿En qué te traicionas con tal de quedar bien con los demás?" },
+  { "id": "profundo-m14", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué terminas aceptando con tal de no quedar mal, aunque por dentro no quieras?" },
   { "id": "profundo-m15", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué sentimiento tuyo escondes para que nadie lo note? ¿De dónde viene eso?" },
   { "id": "profundo-m16", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué pérdida te cambió para siempre la forma de ver la vida?" },
 
@@ -38,9 +38,9 @@
   { "id": "profundo-p09", "nivel": "profundo", "tipo": "pregunta", "texto": "¿A quién no le has dicho 'te quiero' por orgullo o por miedo? ¿Por qué justo a esa persona?" },
   { "id": "profundo-p10", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué decisión no has tomado nada más por miedo a decepcionar a alguien? ¿A quién?" },
   { "id": "profundo-p11", "nivel": "profundo", "tipo": "pregunta", "texto": "¿De qué te sientes culpable y nadie aquí lo sabe? Si te animas, suéltalo." },
-  { "id": "profundo-p12", "nivel": "profundo", "tipo": "reto", "texto": "Dile a quien tienes enfrente algo que siempre has sentido por esa persona y nunca te has atrevido a decirle." },
+  { "id": "profundo-p12", "nivel": "profundo", "tipo": "reto", "texto": "Confiésale a alguien aquí algo que te daba pena admitir que pensabas de esa persona." },
   { "id": "profundo-p13", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué te hubiera gustado oír de quien te crió, y nunca te lo dijo?" },
   { "id": "profundo-p14", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué secreto no te hace daño guardar, pero sí te pesa cargarlo tú solo?" },
   { "id": "profundo-p15", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué parte de quien eres hoy le debes a tu peor época, aunque te cueste admitirlo?" },
-  { "id": "profundo-p16", "nivel": "profundo", "tipo": "pregunta", "texto": "Si pudieras oír lo que va a decir de ti la gente que amas cuando ya no estés, ¿qué te da miedo escuchar?" }
+  { "id": "profundo-p16", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Cómo te gustaría que te recordara la gente que más quieres? ¿Vas por buen camino?" }
 ]

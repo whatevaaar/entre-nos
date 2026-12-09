@@ -35,7 +35,7 @@
   { "id": "pareja-p06", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué parte de ti todavía no se siente segura conmigo? ¿Qué de mí ayudaría?" },
   { "id": "pareja-p07", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Cómo quieres que te acompañe en tu peor momento? No lo que crees que debería hacer; lo que de veras necesitas." },
   { "id": "pareja-p08", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué reacción tuya en nuestras peleas en realidad no es por mí, sino por algo de antes de conocernos?" },
-  { "id": "pareja-p09", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué te gustaría perdonarte de algo que pasó entre nosotros?" },
+  { "id": "pareja-p09", "nivel": "profundo", "tipo": "pregunta", "texto": "¿De qué cosa entre nosotros todavía te cuesta perdonarte?" },
   { "id": "pareja-p10", "nivel": "profundo", "tipo": "pregunta", "texto": "Hoy que estamos bien, ¿qué quieres que yo sepa de ti para el día en que estemos mal?" },
   { "id": "pareja-p11", "nivel": "profundo", "tipo": "reto", "texto": "Un minuto entero sin decir nada, solo mirándonos. Al terminar, dime qué sentiste y qué viste." },
   { "id": "pareja-p12", "nivel": "profundo", "tipo": "pregunta", "texto": "De esta época nuestra, ¿qué te gustaría que recordáramos en veinte años, cuando ya no seamos los de hoy?" },
