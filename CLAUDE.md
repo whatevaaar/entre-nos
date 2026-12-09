@@ -13,13 +13,14 @@ La app debe sentirse como un objeto físico bonito —un mazo de cartas de verda
 - **Es:** un mazo digital que se baraja y se reparte. Sin cuentas, sin backend, sin anuncios. Funciona offline (PWA instalable).
 - **No es:** red social, chat, ni juego por turnos en red. Un dispositivo, cara a cara.
 
-## Los 5 decks (confirmados)
+## Los 6 decks (confirmados)
 
 | id         | Nombre           | Identidad         | Para quién                      | Intensidad                            |
 | ---------- | ---------------- | ----------------- | ------------------------------- | ------------------------------------- |
 | `amigos`   | **Entre Amigos** | ámbar cálido      | amistades, reuniones            | ligero → profundo (sin picante)       |
 | `pareja`   | **Nosotros**     | granate           | parejas establecidas            | medio → muy profundo                  |
 | `citas`    | **Primera Cita** | coral/rosa        | apenas se conocen               | ligero → medio (curioso, no invasivo) |
+| `familia`  | **En Familia**   | verde olivo       | sobremesa, varias generaciones  | ligero → profundo (sin picante)       |
 | `profundo` | **Honesto**      | índigo noche      | quien busca vulnerabilidad real | medio → muy profundo                  |
 | `picante`  | **Sin Filtro**   | magenta eléctrico | grupo atrevido, 18+             | medio → fuerte (dos sub-niveles)      |
 
@@ -42,7 +43,7 @@ Basado en Arthur Aron (36 preguntas, 3 sets de intimidad creciente), We're Not R
 - **Next.js (App Router) + TypeScript + Tailwind CSS + Framer Motion**.
 - **Mobile first**: diseñar a 390px primero.
 - **PWA** instalable, funciona **offline** (manifest + service worker).
-- **Sin cuentas ni backend.** Estado en `localStorage`: cartas vistas, favoritas, progreso de nivel.
+- **Sin cuentas ni backend.** Estado en `localStorage`: cartas vistas (por deck), favoritas, preferencia de retos y tema (claro/oscuro).
 - **Barajado sin repetir** cartas dentro de una sesión.
 - Deploy listo para **Vercel**.
 
@@ -51,9 +52,10 @@ Basado en Arthur Aron (36 preguntas, 3 sets de intimidad creciente), We're Not R
 - Cartas que parezcan **físicas**: proporción ~2.5:3.5, esquinas redondeadas, grosor sutil, sombra realista, textura de papel, tipografía editorial con carácter, patrón/ilustración único por deck.
 - Pantalla de decks: mazos **apilados** con ligera rotación y profundidad; al tocar uno se abre y se **baraja** con animación.
 - Al jugar: se roba la carta del tope, **volteo 3D** (frente/reverso), **swipe** para siguiente, animaciones fluidas a 60fps.
-- **Vibración háptica** al voltear (si el dispositivo lo permite).
-- Sistema de **color distinto por deck**. **Modo oscuro por defecto** (se juega de noche).
+- **Vibración háptica** al voltear (Android vía `navigator.vibrate`; en Safari iOS 17.4+ se intenta con el truco del `<input switch>`, si no, degrada sin romper).
+- Sistema de **color distinto por deck**. **Tema claro por defecto, con toggle a oscuro** (persistido) para jugar de noche; las cartas de color no cambian, solo el fondo y el texto de la interfaz.
 - **Accesible**: contraste AA, texto legible, soporte `prefers-reduced-motion`.
+- **Animación de carta con peso** (spring con masa/inercia ~450–700 ms), cartas apiladas debajo y salida en diagonal según el gesto; solo `transform`/`opacity`, sin layout shift.
 
 ## Datos
 
@@ -65,15 +67,17 @@ Basado en Arthur Aron (36 preguntas, 3 sets de intimidad creciente), We're Not R
 ```
 entre-nos/
   CLAUDE.md
-  content/            # JSON por deck
+  content/            # JSON por deck + guía editorial
     amigos.json
     pareja.json
     citas.json
+    familia.json
     profundo.json
     picante.json
-  src/app/            # Next.js App Router
-  src/components/      # Carta, Mazo, etc.
-  src/lib/            # shuffle, localStorage, tipos
+    VOZ.md            # biblia de voz: leer antes de escribir cartas
+  src/app/            # Next.js App Router (home, /deck/[id], /favoritas, /mazos, SEO)
+  src/components/      # Carta3D, GameScreen, DeckChooser, ThemeToggle, etc.
+  src/lib/            # shuffle, storage, haptics, compartir, tipos
   public/             # manifest, iconos PWA
 ```
 
@@ -86,5 +90,6 @@ entre-nos/
 
 ## Estado / contexto operativo
 
-- El sitio se publicará en GitHub **más tarde**: el usuario debe cambiar de git user en su equipo primero. **No hacer `git init`/commits/push hasta que lo pida.**
+- Repo público en GitHub (`whatevaaar/entre-nos`) con el git user `whatevaaar` (no la identidad de trabajo). Deploy en Vercel. **Commit/push solo cuando el usuario lo pida.**
+- Convención de commits: Conventional Commits (lo valida `commit-msg`). `pre-commit` corre typecheck; `pre-push` corre los tests.
 - Idioma de la UI y del contenido: **español de México**.

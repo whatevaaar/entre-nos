@@ -42,9 +42,10 @@ Cada mazo trae 40+ cartas en 3 niveles de intimidad creciente (`ligero → medio
 ## Cómo funciona por dentro
 
 - **Next.js 14 (App Router) + TypeScript + Tailwind CSS + Framer Motion.**
-- Estado en `localStorage`: cartas vistas (para priorizar las no vistas) y favoritas. **Sin backend.**
-- Barajado Fisher–Yates **sin repetir** dentro de una sesión, respetando el orden de niveles.
-- Volteo 3D real, swipe para avanzar, vibración háptica, **tema claro** retro mid-century con un color e ícono propio por mazo.
+- Estado en `localStorage`: cartas vistas (para priorizar las no vistas), favoritas, y preferencias de retos y tema. **Sin backend.**
+- Barajado Fisher–Yates **sin repetir** dentro de una sesión, respetando el orden de niveles; los toggles de retos y +18 reconstruyen el mazo a media sesión sin perder la posición.
+- Volteo 3D real con peso (spring), swipe para avanzar, vibración háptica (con fallback para Safari iOS), **tema claro con toggle a oscuro** retro mid-century con un color e ícono propio por mazo.
+- Página de **favoritas** (`/favoritas`) para rejugar las cartas guardadas, y "empezar de cero" al terminar un mazo.
 - **Compartir carta como imagen** (Web Share API / descarga) generada en canvas.
 - **PWA** instalable que funciona offline (manifest + service worker).
 - Páginas SEO estáticas por mazo (`/mazos/[id]`) con `sitemap.xml`, `robots.txt` y Open Graph.
