@@ -17,8 +17,11 @@ import { track } from "@vercel/analytics";
 import { vibrar } from "@/lib/haptics";
 import { compartirCarta } from "@/lib/compartir";
 import Carta3D from "./Carta3D";
-import Reverso from "./Reverso";
+import Motivo from "./Motivo";
 import CervezaButton from "./CervezaButton";
+
+const BISEL =
+  "inset 0 1.5px 0 rgba(255,255,255,0.35), inset 0 -16px 30px rgba(0,0,0,0.07)";
 
 export default function GameScreen({ deck }: { deck: DeckMeta }) {
   const reduce = useReducedMotion();
@@ -348,29 +351,43 @@ function TransicionNivel({
   onSeguir: () => void;
 }) {
   const { titulo, texto } = TRANSICION[nivel];
+  const { papel, tinta, ui, uiInk, motivo } = deck.colors;
   return (
     <motion.div
-      className="flex flex-col items-center px-4 text-center"
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
+      className="mx-auto w-full max-w-[22rem]"
+      initial={{ opacity: 0, scale: 0.96 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ type: "spring", stiffness: 300, damping: 30 }}
     >
-      <span
-        className="rounded-full px-4 py-1.5 font-display text-xs font-bold uppercase tracking-wider"
-        style={{ backgroundColor: deck.colors.ui, color: deck.colors.uiInk }}
+      {/* La transición es una carta más del mazo, no una pantalla aparte */}
+      <div
+        className="textura-naipe relative flex aspect-[2.5/3.5] flex-col items-center justify-center overflow-hidden rounded-carta px-7 text-center shadow-carta"
+        style={{ backgroundColor: papel, color: tinta, boxShadow: BISEL }}
       >
-        {titulo}
-      </span>
-      <p className="mt-6 max-w-xs text-balance font-display text-2xl font-extrabold leading-tight text-tinta">
-        {texto}
-      </p>
-      <button
-        type="button"
-        onClick={onSeguir}
-        className="mt-8 rounded-full px-10 py-3.5 font-display text-lg font-extrabold"
-        style={{ backgroundColor: deck.colors.ui, color: deck.colors.uiInk }}
-      >
-        Le seguimos
-      </button>
+        <Motivo
+          tipo={deck.motivo}
+          color={motivo}
+          className="pointer-events-none absolute -right-8 -top-8 h-36 w-36"
+          style={{ opacity: 0.14 }}
+        />
+        <span
+          className="relative z-10 rounded-full px-4 py-1.5 font-display text-xs font-black uppercase tracking-wider"
+          style={{ backgroundColor: ui, color: uiInk }}
+        >
+          {titulo}
+        </span>
+        <p className="relative z-10 mt-6 max-w-[15rem] text-balance font-display text-2xl font-extrabold leading-tight">
+          {texto}
+        </p>
+        <button
+          type="button"
+          onClick={onSeguir}
+          className="relative z-10 mt-8 rounded-full px-9 py-3 font-display text-base font-extrabold transition-transform active:scale-95"
+          style={{ backgroundColor: ui, color: uiInk }}
+        >
+          Le seguimos
+        </button>
+      </div>
     </motion.div>
   );
 }
@@ -382,52 +399,67 @@ function IntroAdulto({
   deck: DeckMeta;
   onEntrar: () => void;
 }) {
+  const { papel, tinta, ui, uiInk, motivo } = deck.colors;
   return (
     <main className="bg-fieltro flex min-h-[100dvh] flex-col px-5 pb-8 pt-5">
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col">
-        <Link
-          href="/"
-          className="flex items-center gap-1.5 font-sans text-sm text-tinta/60 transition-colors hover:text-tinta"
-          aria-label="Volver a los mazos"
-        >
-          <span aria-hidden>←</span> Mazos
-        </Link>
-
-        <div className="flex flex-1 flex-col items-center justify-center text-center">
-          <div className="w-[128px]">
-            <Reverso deck={deck} />
-          </div>
-          <span
-            className="mt-6 rounded-full px-3 py-1 font-display text-xs font-black uppercase tracking-wider"
-            style={{
-              backgroundColor: deck.colors.ui,
-              color: deck.colors.uiInk,
-            }}
-          >
-            Solo +18
-          </span>
-          <h1 className="mt-4 font-display text-3xl font-black text-tinta">
-            {deck.nombre}
-          </h1>
-          <p className="mx-auto mt-3 max-w-xs text-balance font-sans text-sm leading-relaxed text-tinta/70">
-            Este mazo sube de tono poco a poco: empieza ligero y se va poniendo
-            atrevido. Las cartas explícitas vienen ocultas tras un interruptor y
-            solo salen si ustedes quieren. Jueguen con confianza y sin pena.
-          </p>
-          <button
-            type="button"
-            onClick={onEntrar}
-            className="mt-8 rounded-full px-10 py-3.5 font-display text-lg font-extrabold"
-            style={{
-              backgroundColor: deck.colors.ui,
-              color: deck.colors.uiInk,
-            }}
-          >
-            Entrar
-          </button>
+        {/* top-bar persistente, como en el juego */}
+        <div className="flex items-center justify-between gap-3">
           <Link
             href="/"
-            className="mt-4 font-sans text-sm text-tinta/50 hover:text-tinta"
+            className="flex items-center gap-1.5 font-sans text-sm text-tinta/60 transition-colors hover:text-tinta"
+            aria-label="Volver a los mazos"
+          >
+            <span aria-hidden>←</span> Mazos
+          </Link>
+          <p className="flex-1 truncate text-center font-display text-base font-extrabold leading-none text-tinta">
+            {deck.nombre}
+          </p>
+          <span className="w-[52px] text-right font-display text-sm font-bold text-tinta/50">
+            +18
+          </span>
+        </div>
+
+        <div className="flex flex-1 flex-col items-center justify-center">
+          {/* La entrada también es una carta del mazo */}
+          <div className="mx-auto w-full max-w-[20rem]">
+            <div
+              className="textura-naipe relative flex flex-col items-center overflow-hidden rounded-carta px-7 py-9 text-center shadow-carta"
+              style={{ backgroundColor: papel, color: tinta, boxShadow: BISEL }}
+            >
+              <Motivo
+                tipo={deck.motivo}
+                color={motivo}
+                className="pointer-events-none absolute -right-10 -top-10 h-40 w-40"
+                style={{ opacity: 0.14 }}
+              />
+              <span
+                className="relative z-10 rounded-full px-3 py-1 font-display text-xs font-black uppercase tracking-wider"
+                style={{ backgroundColor: ui, color: uiInk }}
+              >
+                Solo +18
+              </span>
+              <h1 className="relative z-10 mt-4 font-display text-3xl font-black">
+                {deck.nombre}
+              </h1>
+              <p className="relative z-10 mx-auto mt-3 max-w-[16rem] text-balance font-sans text-sm leading-relaxed">
+                Sube de tono poco a poco: empieza ligero y se va poniendo
+                atrevido. Las cartas explícitas vienen ocultas tras un
+                interruptor y solo salen si ustedes quieren.
+              </p>
+              <button
+                type="button"
+                onClick={onEntrar}
+                className="relative z-10 mt-7 rounded-full px-10 py-3 font-display text-lg font-extrabold transition-transform active:scale-95"
+                style={{ backgroundColor: ui, color: uiInk }}
+              >
+                Entrar
+              </button>
+            </div>
+          </div>
+          <Link
+            href="/"
+            className="mt-5 font-sans text-sm text-tinta/50 hover:text-tinta"
           >
             Mejor elijo otro mazo
           </Link>
