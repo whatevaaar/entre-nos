@@ -34,12 +34,12 @@ const SPRING_ENTRA = {
   damping: 30,
   mass: 0.9,
 } as const;
-// SALIDA: la carta ya la llevas en la mano (drag). Al soltar, continúa con la
-// inercia del gesto hasta salir de cuadro — suave, con peso, no "disparada".
+// SALIDA: la carta saliente vuela en su propia capa (ver CartaSaliente) para
+// que la siguiente se vea de inmediato, sin esperar a que termine el gesto.
 const SPRING_SALE = {
   type: "spring",
-  stiffness: 90,
-  damping: 20,
+  stiffness: 200,
+  damping: 30,
   mass: 1,
 } as const;
 // Regreso al centro cuando el swipe no alcanzó el umbral.
@@ -51,6 +51,57 @@ const SPRING_SNAP = {
 } as const;
 // Umbral de desplazamiento (px) para que la carta "se vaya" al soltar.
 const UMBRAL_SWIPE = 90;
+
+// Datos de la carta que está volando fuera de cuadro (capa independiente).
+type Saliente = {
+  carta: Carta;
+  volteada: boolean;
+  dir: -1 | 1;
+  desde: number;
+  velocidad: number;
+};
+
+/**
+ * Carta que sale de cuadro en su propia capa, encima de la siguiente (que ya
+ * está montada y visible). Anima su x desde donde quedó el gesto hasta fuera de
+ * pantalla; al terminar, avisa para desmontarse. No bloquea la carta de abajo.
+ */
+function CartaSaliente({
+  info,
+  deck,
+  onDone,
+}: {
+  info: Saliente;
+  deck: DeckMeta;
+  onDone: () => void;
+}) {
+  const x = useMotionValue(info.desde);
+  const rotate = useTransform(x, [-320, 0, 320], [-16, 0, 16]);
+  useEffect(() => {
+    const ancho = typeof window !== "undefined" ? window.innerWidth : 420;
+    const controls = animate(x, info.dir * (ancho + 160), {
+      ...SPRING_SALE,
+      velocity: info.velocidad,
+    });
+    controls.then(onDone);
+    return () => controls.stop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return (
+    <motion.div
+      className="pointer-events-none absolute inset-0"
+      style={{ x, rotate, zIndex: 20 }}
+      aria-hidden
+    >
+      <Carta3D
+        carta={info.carta}
+        deck={deck}
+        volteada={info.volteada}
+        onVoltear={() => {}}
+      />
+    </motion.div>
+  );
+}
 
 export default function GameScreen({ deck }: { deck: DeckMeta }) {
   const reduce = useReducedMotion();
@@ -79,7 +130,7 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
   const [mazo, setMazo] = useState<Carta[]>([]);
   const [indice, setIndice] = useState(0);
   const [volteada, setVolteada] = useState(false);
-  const [saliendo, setSaliendo] = useState(false);
+  const [saliente, setSaliente] = useState<Saliente | null>(null);
   // La carta sigue el dedo (x) y rota un poco según cuánto la jalas, como un
   // naipe que sostienes de una esquina. La sombra se abre al levantarla.
   const x = useMotionValue(0);
@@ -151,8 +202,14 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
   const listo = vHidratado && rHidratado;
   const termino = listo && total > 0 && indice >= total;
 
+  // Si aparece una transición de nivel o el fin de mazo, la carta saliente ya
+  // no tiene dónde volar: la descartamos para que no quede colgada.
+  useEffect(() => {
+    if (anuncio || termino) setSaliente(null);
+  }, [anuncio, termino]);
+
   function voltear() {
-    if (!carta || saliendo) return;
+    if (!carta || saliente) return;
     setVolteada((v) => {
       const nueva = !v;
       if (nueva) {
@@ -186,11 +243,10 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
     setIndice((i) => i - 1);
   }
 
-  // Saca la carta de cuadro continuando la inercia del gesto y luego cambia de
-  // carta. dir: -1 siguiente (sale a la izq), +1 anterior. Con reduced motion
-  // se salta la animación.
+  // Avanza de carta YA (la siguiente queda visible al instante) y manda la
+  // carta vieja a volar en su propia capa. dir: -1 siguiente, +1 anterior.
   function salir(dir: -1 | 1, velocidad = 0) {
-    if (saliendo || !carta) return;
+    if (saliente || !carta) return;
     if (dir > 0 && indice === 0) {
       animate(x, 0, SPRING_SNAP);
       return;
@@ -202,17 +258,11 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
       else pasarAnterior();
       return;
     }
-    setSaliendo(true);
-    const ancho = typeof window !== "undefined" ? window.innerWidth : 420;
-    animate(x, dir * (ancho + 140), {
-      ...SPRING_SALE,
-      velocity: velocidad,
-    }).then(() => {
-      x.set(0);
-      setSaliendo(false);
-      if (dir < 0) pasarSiguiente();
-      else pasarAnterior();
-    });
+    // Captura el estado visible actual y avanza de inmediato.
+    setSaliente({ carta, volteada, dir, desde: x.get(), velocidad });
+    x.set(0);
+    if (dir < 0) pasarSiguiente();
+    else pasarAnterior();
   }
 
   function onDragEnd(_: unknown, info: PanInfo) {
@@ -398,7 +448,7 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
                     key={carta.id}
                     className="absolute inset-0 touch-pan-y"
                     style={reduce ? undefined : { x, rotate }}
-                    drag={reduce || saliendo ? false : "x"}
+                    drag={reduce || saliente ? false : "x"}
                     dragDirectionLock
                     dragElastic={0.9}
                     dragConstraints={{ left: 0, right: 0 }}
@@ -433,6 +483,15 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
                       onVoltear={volteada ? () => salir(-1) : voltear}
                     />
                   </motion.div>
+
+                  {/* Carta saliente: vuela encima mientras la de abajo ya se ve. */}
+                  {saliente && (
+                    <CartaSaliente
+                      info={saliente}
+                      deck={deck}
+                      onDone={() => setSaliente(null)}
+                    />
+                  )}
                 </>
               )}
             </div>
