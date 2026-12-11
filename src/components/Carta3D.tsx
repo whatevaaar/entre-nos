@@ -64,9 +64,9 @@ export default function Carta3D({
         transition={
           reduce
             ? { duration: 0 }
-            : // Blando y con inercia (~550 ms): arranca lento, acelera y asienta,
-              // para que el volteo se sienta como cartón girando, no un toggle.
-              { type: "spring", stiffness: 120, damping: 14, mass: 1.3 }
+            : // Con inercia pero casi sin rebote (cartón girando y asentando
+              // plano, no un toggle que rebota): damping alto respecto a la masa.
+              { type: "spring", stiffness: 130, damping: 19, mass: 1.2 }
         }
       >
         {/* frente (pregunta) */}
@@ -75,7 +75,7 @@ export default function Carta3D({
           style={{
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
-            transform: "rotateY(0deg) translateZ(1px)",
+            transform: "rotateY(0deg) translateZ(2px)",
           }}
         >
           <Frente carta={carta} deck={deck} />
@@ -86,7 +86,7 @@ export default function Carta3D({
           style={{
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
-            transform: "rotateY(180deg) translateZ(1px)",
+            transform: "rotateY(180deg) translateZ(2px)",
           }}
         >
           <Reverso deck={deck} />

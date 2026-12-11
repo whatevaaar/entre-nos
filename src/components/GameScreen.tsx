@@ -14,7 +14,12 @@ import type { Carta, DeckMeta, Modo, Nivel } from "@/lib/types";
 import { ORDEN_NIVEL } from "@/lib/types";
 import { getCartas } from "@/lib/content";
 import { construirMazo, reconstruirMazo } from "@/lib/shuffle";
-import { useVistas, useFavoritas, useRetos } from "@/lib/storage";
+import {
+  useVistas,
+  useFavoritas,
+  useRetos,
+  usePersistente,
+} from "@/lib/storage";
 import { track } from "@vercel/analytics";
 import { vibrar } from "@/lib/haptics";
 import { compartirCarta } from "@/lib/compartir";
@@ -38,9 +43,9 @@ const SPRING_ENTRA = {
 // que la siguiente se vea de inmediato, sin esperar a que termine el gesto.
 const SPRING_SALE = {
   type: "spring",
-  stiffness: 200,
-  damping: 30,
-  mass: 1,
+  stiffness: 230,
+  damping: 24,
+  mass: 0.9,
 } as const;
 // Regreso al centro cuando el swipe no alcanzó el umbral.
 const SPRING_SNAP = {
@@ -120,13 +125,25 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
     [todas],
   );
 
-  // Pantalla de entrada: para mazos +18 y/o configurables (pareja vs grupo).
-  const necesitaEntrada = !!deck.adulto || deck.audiencia === "ambos";
-  const [entrado, setEntrado] = useState(!necesitaEntrada);
-  const [modo, setModo] = useState<Modo>(
-    deck.audiencia === "ambos" ? "grupo" : deck.audiencia,
-  );
-  const [incluirExplicitas, setIncluirExplicitas] = useState(false);
+  // Modo (pareja/grupo) y preferencia +18 se recuerdan por deck.
+  const {
+    valor: modoPref,
+    set: setModoPref,
+    hidratado: mHidratado,
+  } = usePersistente<Modo | null>(`modo:${deck.id}`, null);
+  const modo: Modo =
+    modoPref ?? (deck.audiencia === "ambos" ? "grupo" : deck.audiencia);
+  const {
+    valor: incluirExplicitas,
+    set: setIncluirExplicitas,
+    hidratado: eHidratado,
+  } = usePersistente<boolean>(`explicitas:${deck.id}`, false);
+
+  // Pantalla de entrada: +18 siempre la muestra; los decks "ambos" solo la
+  // primera vez (luego se recuerda el modo).
+  const necesitaEntrada =
+    !!deck.adulto || (deck.audiencia === "ambos" && modoPref == null);
+  const [entrado, setEntrado] = useState(false);
   const [mazo, setMazo] = useState<Carta[]>([]);
   const [indice, setIndice] = useState(0);
   const [volteada, setVolteada] = useState(false);
@@ -157,7 +174,7 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
   // Construcción inicial: solo al hidratar o cambiar de deck/modo. Los toggles
   // NO rebarajan aquí (eso lo hace reconstruirMazo preservando la posición).
   useEffect(() => {
-    if (!vHidratado || !rHidratado) return;
+    if (!vHidratado || !rHidratado || !eHidratado || !mHidratado) return;
     setMazo(
       construirMazo(
         calcularBase(incluirExplicitas, incluirRetos),
@@ -170,7 +187,7 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
     setAnunciados(new Set());
     // No dependemos de `vistas` ni de los toggles para no rebarajar a media sesión.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [vHidratado, rHidratado, deck.id, modo]);
+  }, [vHidratado, rHidratado, eHidratado, mHidratado, deck.id, modo]);
 
   // Toggle a media sesión: reconstruye el mazo sin perder la posición actual.
   function reconstruirConservando(base: Carta[]) {
@@ -199,7 +216,7 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
 
   const carta = mazo[indice];
   const total = mazo.length;
-  const listo = vHidratado && rHidratado;
+  const listo = vHidratado && rHidratado && eHidratado && mHidratado;
   const termino = listo && total > 0 && indice >= total;
 
   // Si aparece una transición de nivel o el fin de mazo, la carta saliente ya
@@ -308,13 +325,39 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
 
   const progreso = total > 0 ? Math.min(indice, total) / total : 0;
 
-  // Pantalla de entrada (+18 y/o elegir pareja vs grupo).
-  if (!entrado) {
+  // Espera a hidratar las preferencias (modo/+18) para no parpadear la entrada.
+  if (!listo) {
+    return (
+      <main className="bg-fieltro flex min-h-[100dvh] flex-col px-5 pb-8 pt-5">
+        <div className="mx-auto flex w-full max-w-md flex-1 flex-col">
+          <div className="flex items-center justify-between gap-3">
+            <Link
+              href="/"
+              className="flex items-center gap-1.5 font-sans text-sm text-tinta/60"
+              aria-label="Volver a los mazos"
+            >
+              <span aria-hidden>←</span> Mazos
+            </Link>
+            <p className="flex-1 truncate text-center font-display text-base font-extrabold leading-none text-tinta">
+              {deck.nombre}
+            </p>
+            <span className="w-[52px]" />
+          </div>
+          <div className="flex flex-1 items-center justify-center py-5">
+            <div className="aspect-[2.5/3.5] w-full max-w-[22rem] animate-pulse rounded-carta bg-black/5" />
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  // Pantalla de entrada (+18 y/o elegir pareja vs grupo la primera vez).
+  if (necesitaEntrada && !entrado) {
     return (
       <EntradaMazo
         deck={deck}
         onEntrar={(m) => {
-          setModo(m);
+          setModoPref(m);
           setEntrado(true);
         }}
       />
@@ -501,11 +544,14 @@ export default function GameScreen({ deck }: { deck: DeckMeta }) {
         {/* Controles (ocultos en transición y al terminar) */}
         {listo && !anuncio && !termino && carta && (
           <div className="mt-auto">
-            {/* Altura fija: el texto cambia pero no mueve nada debajo. */}
-            <p className="mb-4 flex h-4 items-center justify-center text-center font-sans text-xs text-tinta/40">
+            {/* Altura fija: el texto cambia pero no mueve nada debajo. Enseña
+                que se puede deslizar (y volver a la anterior). */}
+            <p className="mb-4 flex h-4 items-center justify-center text-center font-sans text-xs text-tinta/60">
               {volteada
-                ? "Toca la carta o Siguiente para avanzar"
-                : "Toca la carta para revelar"}
+                ? indice > 0
+                  ? "Desliza ← siguiente · → anterior"
+                  : "Toca o desliza ← para la siguiente"
+                : "Toca para revelar · desliza para avanzar"}
             </p>
             <div className="flex items-center justify-center gap-3">
               {/* Favorita */}
@@ -859,7 +905,7 @@ function FinDeMazo({
           sacó una buena plática (o una lágrima), me invitas una chela.
         </p>
         <CervezaButton origen="fin-de-mazo" />
-        <p className="font-sans text-[0.68rem] text-tinta/40">
+        <p className="font-sans text-[0.68rem] text-tinta/55">
           Con una basta. En serio. Gracias por llegar hasta aquí.
         </p>
       </div>
