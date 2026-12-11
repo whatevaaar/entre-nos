@@ -12,9 +12,9 @@ const config: Config = {
           600: "#3A313A",
         },
         hueso: "#F7EFE1",
-        // crema y tinta usan variables para poder invertir en modo oscuro.
+        // crema/cremaSuave/tinta usan variables para invertir en modo oscuro.
         crema: "rgb(var(--c-crema) / <alpha-value>)", // fondo app
-        cremaSuave: "#FBF6EC",
+        cremaSuave: "rgb(var(--c-crema-suave) / <alpha-value>)", // islas/paneles
         tinta: "rgb(var(--c-tinta) / <alpha-value>)", // texto principal
       },
       fontFamily: {

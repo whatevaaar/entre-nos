@@ -5,6 +5,7 @@
 :root {
   color-scheme: light;
   --c-crema: 244 236 218; /* #F4ECDA fondo app */
+  --c-crema-suave: 251 246 236; /* #FBF6EC islas/paneles */
   --c-tinta: 42 35 32; /* #2A2320 texto */
 }
 
@@ -13,6 +14,7 @@
 html.tema-oscuro {
   color-scheme: dark;
   --c-crema: 24 20 24; /* carbón cálido */
+  --c-crema-suave: 38 32 38; /* panel un paso más claro que el fondo */
   --c-tinta: 242 236 226; /* casi blanco cálido */
 }
 

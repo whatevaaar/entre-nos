@@ -82,7 +82,7 @@ export default function MazosPage() {
               <li key={lista.slug}>
                 <Link
                   href={`/preguntas/${lista.slug}`}
-                  className="flex items-center justify-between rounded-2xl border border-black/5 bg-white/40 px-5 py-3.5 font-display font-semibold text-tinta"
+                  className="flex items-center justify-between rounded-2xl border border-black/5 bg-cremaSuave px-5 py-3.5 font-display font-semibold text-tinta"
                 >
                   <span className="capitalize">{lista.h1}</span>
                   <span className="text-tinta/40">→</span>
