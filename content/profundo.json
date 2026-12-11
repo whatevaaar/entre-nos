@@ -1,8 +1,8 @@
 [
   { "id": "profundo-l01", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Qué hiciste esta semana que te dejó contento y no le contaste a nadie?" },
   { "id": "profundo-l02", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Qué momento del día no dejas que nadie te quite? ¿Qué haces ahí?" },
-  { "id": "profundo-l03", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Qué todavía te emociona igual que cuando eras niño?" },
-  { "id": "profundo-l04", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Cuándo fue la última vez que sentiste paz de a de veras? ¿Dónde andabas?" },
+  { "id": "profundo-l03", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Qué todavía te emociona como cuando eras niño? Cuéntame la última vez que lo sentiste." },
+  { "id": "profundo-l04", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Cuándo fue la última vez que sentiste paz de verdad? ¿Dónde andabas?" },
   { "id": "profundo-l05", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Qué tienes hoy que hace un año no tenías y ahora agradeces?" },
   { "id": "profundo-l06", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Qué cosa chiquita te calma cuando el día se pone pesado?" },
   { "id": "profundo-l07", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Qué consejo te das mil veces y nunca le haces caso?" },

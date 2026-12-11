@@ -12,7 +12,7 @@
   { "id": "familia-l11", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Cuál es esa foto familiar que todos odian y por eso es la mejor?" },
   { "id": "familia-l12", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Qué regalo te volvió loco de niño? ¿Quién te lo dio?" },
   { "id": "familia-l13", "nivel": "ligero", "tipo": "eliges", "texto": "Dile a quien tienes enfrente en qué se parece —para bien— a alguien más de la familia." },
-  { "id": "familia-l14", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Qué canción suena y tu familia ya sabe que o se ponen a llorar o se ponen a bailar?" },
+  { "id": "familia-l14", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Qué canción suena y tu familia entera se transforma? ¿Qué hacen?" },
   { "id": "familia-l15", "nivel": "ligero", "tipo": "pregunta", "texto": "¿Cuál fue el castigo más memorable que te pusieron de chico? Neta, ¿te lo merecías?" },
 
   { "id": "familia-m01", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué papel te tocó cargar en tu familia, y quién te lo puso encima?" },
@@ -30,7 +30,7 @@
   { "id": "familia-m13", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué le reclamarías hoy a tus papás si supieras que no se lo iban a tomar a mal?" },
   { "id": "familia-m14", "nivel": "medio", "tipo": "pregunta", "texto": "¿Qué te heredó alguien de tu familia que no es dinero? Una maña, un dicho, una receta." },
 
-  { "id": "familia-p01", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué le dirías hoy a la persona que te crió, si te atrevieras y supieras que te va a escuchar?" },
+  { "id": "familia-p01", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué le agradecerías a quien te crió que nunca le has dicho de frente?" },
   { "id": "familia-p02", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué aprendiste del amor viendo a tu familia que hoy te toca hacer al revés?" },
   { "id": "familia-p03", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Hay un 'te quiero' que nunca se dijeron en tu familia y que todavía esperas? ¿De quién?" },
   { "id": "familia-p04", "nivel": "profundo", "tipo": "pregunta", "texto": "¿Qué le perdonaste a tu papá o a tu mamá apenas cuando creciste y entendiste de dónde venían?" },
