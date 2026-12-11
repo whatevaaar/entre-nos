@@ -10,7 +10,7 @@ La app debe sentirse como un objeto físico bonito —un mazo de cartas de verda
 
 ## Qué es (y qué no)
 
-- **Es:** un mazo digital que se baraja y se reparte. Sin cuentas, sin backend, sin anuncios. Funciona offline (PWA instalable).
+- **Es:** un mazo digital que se baraja y se reparte. Sin cuentas, sin backend, sin anuncios. Instalable como PWA.
 - **No es:** red social, chat, ni juego por turnos en red. Un dispositivo, cara a cara.
 
 ## Los 6 decks (confirmados)
@@ -42,7 +42,7 @@ Basado en Arthur Aron (36 preguntas, 3 sets de intimidad creciente), We're Not R
 
 - **Next.js (App Router) + TypeScript + Tailwind CSS + Framer Motion**.
 - **Mobile first**: diseñar a 390px primero.
-- **PWA** instalable, funciona **offline** (manifest + service worker).
+- **PWA** instalable (manifest + service worker).
 - **Sin cuentas ni backend.** Estado en `localStorage`: cartas vistas (por deck), favoritas, preferencia de retos y tema (claro/oscuro).
 - **Barajado sin repetir** cartas dentro de una sesión.
 - Deploy listo para **Vercel**.

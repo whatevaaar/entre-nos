@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-/** Registra el service worker para que la PWA funcione offline. */
+/** Registra el service worker (PWA instalable + caché de recursos). */
 export default function ServiceWorkerRegister() {
   useEffect(() => {
     if (process.env.NODE_ENV !== "production") return;

@@ -94,7 +94,7 @@ export default function DeckChooser() {
         </ul>
 
         <p className="mt-10 text-center font-sans text-xs text-tinta/35">
-          Sin cuentas. Sin internet. Lo que se dice aquí, se queda aquí.
+          Sin cuentas. Lo que se dice aquí, se queda aquí.
         </p>
 
         <p className="mt-4 text-center">

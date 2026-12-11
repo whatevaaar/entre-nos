@@ -147,7 +147,6 @@ export default function MazoLanding({ params }: { params: { id: string } }) {
               </h3>
               <p className="mt-1 font-sans text-sm leading-relaxed text-tinta/70">
                 Sí. Entre Nos es gratis, sin anuncios y sin crear cuenta.
-                Funciona incluso sin internet una vez que lo abres.
               </p>
             </div>
           </div>

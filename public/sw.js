@@ -1,4 +1,4 @@
-// Service worker de Entre Nos — offline-first (stale-while-revalidate).
+// Service worker de Entre Nos — caché stale-while-revalidate para cargas rápidas.
 const CACHE = "entrenos-v1";
 
 self.addEventListener("install", () => {

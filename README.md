@@ -4,14 +4,14 @@
 
 **Preguntas para conocerse de verdad.** Un mazo digital de cartas para que amigos, parejas y familia tengan conversaciones reales — no trivia, no sí/no: cada carta pide una historia.
 
-Mobile-first · español (México) · PWA instalable · funciona offline · sin cuentas ni backend.
+Mobile-first · español (México) · PWA instalable · sin cuentas ni backend.
 
 ### ▶︎ [Jugar ahora](https://entre-nos-pearl.vercel.app/) · [Ver los mazos](https://entre-nos-pearl.vercel.app/mazos)
 
 [![Licencia: AGPL-3.0](https://img.shields.io/badge/licencia-AGPL--3.0-6E2410)](LICENSE)
 ![Next.js](https://img.shields.io/badge/Next.js-14-000000)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6)
-![PWA](https://img.shields.io/badge/PWA-offline-7E9A33)
+![PWA](https://img.shields.io/badge/PWA-instalable-7E9A33)
 
 <img src="docs/img/home.png" width="30%" alt="Pantalla de mazos" />
 <img src="docs/img/carta.png" width="30%" alt="Una carta" />
@@ -21,7 +21,7 @@ Mobile-first · español (México) · PWA instalable · funciona offline · sin 
 
 ## Qué es (y qué no)
 
-- **Es:** un mazo que se baraja y se reparte. Se juega **en persona**, con **un solo teléfono** que pasa entre jugadores o se deja al centro de la mesa. Sin registro, sin anuncios, offline.
+- **Es:** un mazo que se baraja y se reparte. Se juega **en persona**, con **un solo teléfono** que pasa entre jugadores o se deja al centro de la mesa. Sin registro, sin anuncios.
 - **No es:** red social, chat, ni juego por turnos en red. Un dispositivo, cara a cara.
 
 La profundidad se **gana**: cada mazo sube de nivel conforme el grupo entra en confianza, y siempre se puede pasar una carta sin pena.
@@ -47,7 +47,7 @@ Cada mazo trae 40+ cartas en 3 niveles de intimidad creciente (`ligero → medio
 - Volteo 3D real con peso (spring), swipe para avanzar, vibración háptica (con fallback para Safari iOS), **tema claro con toggle a oscuro** retro mid-century con un color e ícono propio por mazo.
 - Página de **favoritas** (`/favoritas`) para rejugar las cartas guardadas, y "empezar de cero" al terminar un mazo.
 - **Compartir carta como imagen** (Web Share API / descarga) generada en canvas.
-- **PWA** instalable que funciona offline (manifest + service worker).
+- **PWA** instalable (manifest + service worker).
 - Páginas SEO estáticas por mazo (`/mazos/[id]`) con `sitemap.xml`, `robots.txt` y Open Graph.
 - Accesible: contraste AA, foco visible, soporte de `prefers-reduced-motion`.
 
@@ -58,7 +58,7 @@ npm install
 npm run dev      # http://localhost:3000
 ```
 
-Para probar la PWA/offline y las animaciones en condiciones reales:
+Para probar la PWA y las animaciones en condiciones reales:
 
 ```bash
 npm run build && npm run start
